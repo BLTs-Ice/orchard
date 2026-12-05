@@ -87,6 +87,12 @@
         "zip": "Firmware/D21_CallanFirmware.im4p"
       },
       "sha256": "b9479054a2307e129ca495d3a7b47bff687dd22c3afaef62994be8751ed02511"
+    },
+    "adc-nike-d21.im4p": {
+      "ipsw": {
+        "zip": "Firmware/isp_bni/adc-nike-d21.im4p"
+      },
+      "sha256": "b530895f5c4f41ae1241c6560a6eb6623654cf982469a34bfe5c708572b243d6"
     }
   },
   "outputs": [
@@ -288,6 +294,16 @@
         },
         {
           "step": "cs42l75-clp@1"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8015-d21.bin",
+      "sha256": "8151b3333921da8cd762c99e88cadf615ac81d0adf97b67ff102355fdd904480",
+      "steps": [
+        {
+          "step": "im4p-payload@1",
+          "input": "adc-nike-d21.im4p"
         }
       ]
     }
