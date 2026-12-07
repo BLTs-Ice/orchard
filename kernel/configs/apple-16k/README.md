@@ -42,12 +42,18 @@ add an automatic version suffix. The build script supplies the release suffix.
   Tree exposed by m1n1.
 - `CONFIG_SPI_APPLE=y` and `CONFIG_COMMON_CLK_APPLE_T8010_TOUCH=y`: built-in
   support needed by the touch transport.
-- `CONFIG_APPLE_SIO=m` and `CONFIG_APPLE_SIO_DMA=m`: loadable SmartIO support.
+- `CONFIG_APPLE_SIO=m`, `CONFIG_APPLE_SIO_DMA=m` and
+  `CONFIG_APPLE_SIO_RTKIT_DMA=m`: SmartIO, the DMA of SPI and audio, as
+  modules. The A7-A10 SmartIO driver loads its firmware
+  (`apple/<soc>-smartio.bin`) from the root file system without a fallback,
+  and the initrd does not carry it: built in, it would probe before the
+  root is mounted and fail for good. SPI devices behind it (the
+  touchscreen) therefore start after the root is mounted.
 - `CONFIG_UDMABUF=y`: `/dev/udmabuf`, through which the compositor hands
   clients' shared-memory buffers to the GPU instead of copying them (omarchy-a's
   wlroots). It is a bool, so it cannot be a module.
-- `CONFIG_TOUCHSCREEN_APPLE_Z2` is disabled: the current touchscreen runtime
-  driver is supplied separately as `j71b_z2.ko`.
+- `CONFIG_TOUCHSCREEN_APPLE_Z2=m`: the touchscreen driver, a module like its
+  firmware's SPI DMA above.
 
 Additional modules are built against this same kernel configuration and its
 symbol-version metadata. Some are built explicitly rather than selected through
