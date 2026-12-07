@@ -13,6 +13,17 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 7 and iPhone 7 Plus: the touchscreen works when the system takes
+  longer than 30 seconds to mount its root file system. The kernel had
+  switched the unused touch supply off by then, and the controller then
+  failed to start, so the screen showed the desktop but ignored touches.
+  The driver now switches the controller fully off and powers it up in the
+  order and with the waits iOS's device tree gives (funcoleto,
+  omarchy-a#317).
+- A7, A8 and A9 devices: camera apps show the picture upright instead of a
+  quarter turn off, as seen on the iPhone 6s Plus and the iPad Air. The
+  kernel now reports each camera's mounting rotation on every chip, not only
+  on the A10.
 - iPad 8 and iPhone XR: the GPU desktop is smoother. The kernel now tells
   the GPU firmware when work is coming, as iOS does, so the GPU stays
   powered while it has work instead of waiting up to 16 ms to power back
