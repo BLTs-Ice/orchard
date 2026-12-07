@@ -3,6 +3,7 @@
     "d10": [
       "accelerometer",
       "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
@@ -22,6 +23,7 @@
     "d101": [
       "accelerometer",
       "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
@@ -41,6 +43,7 @@
     "d11": [
       "accelerometer",
       "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
@@ -60,6 +63,7 @@
     "d111": [
       "accelerometer",
       "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
@@ -77,21 +81,31 @@
       "wifi"
     ],
     "d20": [
+      "accelerometer",
       "backlight",
       "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "gyroscope",
       "storage_read",
       "storage_write",
+      "touch",
       "usb_network",
       "usb_serial",
       "wifi"
     ],
     "d201": [
+      "accelerometer",
       "backlight",
       "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "gyroscope",
       "storage_read",
       "storage_write",
+      "touch",
       "usb_network",
       "usb_serial",
       "wifi"
@@ -125,14 +139,19 @@
       "gyroscope",
       "storage_read",
       "storage_write",
+      "touch",
       "usb_network",
       "usb_serial",
       "wifi"
     ],
     "d22": [
+      "accelerometer",
       "backlight",
       "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "gyroscope",
       "storage_read",
       "storage_write",
       "touch",
@@ -141,9 +160,13 @@
       "wifi"
     ],
     "d221": [
+      "accelerometer",
       "backlight",
       "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "gyroscope",
       "storage_read",
       "storage_write",
       "touch",
@@ -151,9 +174,83 @@
       "usb_serial",
       "wifi"
     ],
+    "d321": [
+      "accelerometer",
+      "audio_input",
+      "audio_output",
+      "backlight",
+      "battery",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "usb_network",
+      "usb_serial",
+      "wifi"
+    ],
+    "d331": [
+      "accelerometer",
+      "audio_input",
+      "audio_output",
+      "backlight",
+      "battery",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "usb_network",
+      "usb_serial",
+      "wifi"
+    ],
+    "d331p": [
+      "accelerometer",
+      "audio_input",
+      "audio_output",
+      "backlight",
+      "battery",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "usb_network",
+      "usb_serial",
+      "wifi"
+    ],
+    "d421": [
+      "battery",
+      "buttons",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "wifi"
+    ],
+    "d431": [
+      "battery",
+      "buttons",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "wifi"
+    ],
+    "d79": [
+      "battery",
+      "buttons",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "wifi"
+    ],
     "j105a": [
+      "accelerometer",
       "bluetooth_audio",
       "bluetooth_input",
+      "gyroscope",
       "storage_read",
       "storage_write",
       "usb_network",
@@ -202,23 +299,41 @@
     ],
     "j127": [
       "accelerometer",
+      "audio_output",
       "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "charging",
       "gyroscope",
       "light_sensor",
+      "storage_read",
+      "storage_write",
       "touch",
       "usb_network",
-      "usb_serial"
+      "usb_serial",
+      "video_decode_hevc",
+      "wifi"
     ],
     "j128": [
       "accelerometer",
+      "audio_output",
       "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "charging",
       "gyroscope",
       "light_sensor",
+      "storage_read",
+      "storage_write",
       "touch",
       "usb_network",
-      "usb_serial"
+      "usb_serial",
+      "video_decode_hevc",
+      "wifi"
     ],
     "j171": [
       "accelerometer",
@@ -241,6 +356,23 @@
       "video_decode_hevc",
       "wifi"
     ],
+    "j171a": [
+      "accelerometer",
+      "audio_output",
+      "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "usb_network",
+      "usb_serial",
+      "wifi"
+    ],
     "j172": [
       "accelerometer",
       "audio_input",
@@ -261,6 +393,35 @@
       "usb_serial",
       "video_decode_hevc",
       "wifi"
+    ],
+    "j172a": [
+      "accelerometer",
+      "audio_output",
+      "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "usb_network",
+      "usb_serial",
+      "wifi"
+    ],
+    "j181": [
+      "battery",
+      "buttons",
+      "storage_read",
+      "storage_write"
+    ],
+    "j182": [
+      "battery",
+      "buttons",
+      "storage_read",
+      "storage_write"
     ],
     "j207": [
       "accelerometer",
@@ -301,6 +462,58 @@
       "usb_serial",
       "video_decode_hevc",
       "wifi"
+    ],
+    "j210": [
+      "accelerometer",
+      "audio_output",
+      "backlight",
+      "battery",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "usb_network",
+      "usb_serial"
+    ],
+    "j211": [
+      "accelerometer",
+      "audio_output",
+      "backlight",
+      "battery",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "usb_network",
+      "usb_serial"
+    ],
+    "j217": [
+      "accelerometer",
+      "audio_output",
+      "backlight",
+      "battery",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "usb_network",
+      "usb_serial"
+    ],
+    "j218": [
+      "accelerometer",
+      "audio_output",
+      "backlight",
+      "battery",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "usb_network",
+      "usb_serial"
     ],
     "j71": [
       "accelerometer",
@@ -343,6 +556,7 @@
     ],
     "j71s": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -363,6 +577,7 @@
     ],
     "j71t": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -422,6 +637,7 @@
     ],
     "j72s": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -442,6 +658,7 @@
     ],
     "j72t": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -480,6 +697,7 @@
     ],
     "j81": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -488,6 +706,7 @@
       "buttons",
       "charging",
       "gyroscope",
+      "light_sensor",
       "storage_read",
       "storage_write",
       "touch",
@@ -497,6 +716,7 @@
     ],
     "j82": [
       "accelerometer",
+      "audio_input",
       "audio_output",
       "backlight",
       "battery",
@@ -505,6 +725,7 @@
       "buttons",
       "charging",
       "gyroscope",
+      "light_sensor",
       "storage_read",
       "storage_write",
       "touch",
@@ -624,6 +845,8 @@
       "backlight",
       "battery",
       "buttons",
+      "charging",
+      "light_sensor",
       "storage_read",
       "storage_write",
       "touch",
@@ -635,6 +858,8 @@
       "backlight",
       "battery",
       "buttons",
+      "charging",
+      "light_sensor",
       "storage_read",
       "storage_write",
       "touch",
@@ -643,16 +868,36 @@
       "wifi"
     ],
     "j98a": [
+      "accelerometer",
+      "audio_output",
       "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "gyroscope",
+      "storage_read",
+      "storage_write",
       "usb_network",
-      "usb_serial"
+      "usb_serial",
+      "video_decode_hevc",
+      "wifi"
     ],
     "j99a": [
+      "accelerometer",
+      "audio_output",
       "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
+      "gyroscope",
+      "storage_read",
+      "storage_write",
       "usb_network",
-      "usb_serial"
+      "usb_serial",
+      "video_decode_hevc",
+      "wifi"
     ],
     "n102": [
       "backlight",
@@ -666,6 +911,14 @@
       "touch",
       "usb_network",
       "usb_serial",
+      "wifi"
+    ],
+    "n104": [
+      "battery",
+      "buttons",
+      "storage_read",
+      "storage_write",
+      "touch",
       "wifi"
     ],
     "n51": [
@@ -703,23 +956,32 @@
       "usb_serial"
     ],
     "n56": [
+      "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
       "bluetooth_input",
       "buttons",
+      "charging",
+      "light_sensor",
       "storage_read",
       "storage_write",
+      "touch",
       "usb_network",
       "usb_serial",
       "wifi"
     ],
     "n61": [
+      "audio_input",
+      "audio_output",
       "backlight",
       "battery",
       "bluetooth_audio",
       "bluetooth_input",
       "buttons",
+      "charging",
+      "light_sensor",
       "storage_read",
       "storage_write",
       "touch",
@@ -769,8 +1031,12 @@
     ],
     "n69": [
       "accelerometer",
+      "audio_input",
+      "audio_output",
       "backlight",
       "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
       "charging",
       "gyroscope",
@@ -780,12 +1046,17 @@
       "touch",
       "usb_network",
       "usb_serial",
-      "video_decode_hevc"
+      "video_decode_hevc",
+      "wifi"
     ],
     "n69u": [
       "accelerometer",
+      "audio_input",
+      "audio_output",
       "backlight",
       "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
       "buttons",
       "charging",
       "gyroscope",
@@ -795,7 +1066,8 @@
       "touch",
       "usb_network",
       "usb_serial",
-      "video_decode_hevc"
+      "video_decode_hevc",
+      "wifi"
     ],
     "n71": [
       "accelerometer",
@@ -835,6 +1107,24 @@
       "usb_network",
       "usb_serial",
       "video_decode_hevc",
+      "wifi"
+    ],
+    "n841": [
+      "accelerometer",
+      "audio_input",
+      "audio_output",
+      "backlight",
+      "battery",
+      "bluetooth_audio",
+      "bluetooth_input",
+      "buttons",
+      "gyroscope",
+      "light_sensor",
+      "storage_read",
+      "storage_write",
+      "touch",
+      "usb_network",
+      "usb_serial",
       "wifi"
     ]
   },
