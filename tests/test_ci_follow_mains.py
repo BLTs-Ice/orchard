@@ -102,3 +102,13 @@ class Promote(unittest.TestCase):
         for build in ('cargo', 'kernel/build', 'producers/'):
             self.assertNotIn(build, workflow)
         self.assertFalse((ROOT / '.github/workflows/publish.yml').exists())
+
+
+class SourceArchiveTest(unittest.TestCase):
+    def test_the_source_archive_carries_the_followed_locks(self):
+        # A build from the published source must find the kernel and m1n1 this
+        # build made: its archive is the tree with follow_mains' locks, not HEAD.
+        build = (Path(__file__).resolve().parents[1] / ".github/workflows/build.yml").read_text()
+        archive = next(l for l in build.splitlines() if "orchard-source.tar.gz" in l and "git archive" in l)
+        self.assertIn("$(git write-tree)", archive)
+        self.assertNotIn(" HEAD", archive)
