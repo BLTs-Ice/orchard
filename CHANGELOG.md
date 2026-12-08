@@ -19,6 +19,10 @@ is missing or empty.
   and m1n1 kept the GPU off (willthehuman, #689).
 - iPad Pro 9.7-inch (Cellular): Wi-Fi works on an installed system
   (li0nic, #661).
+- iPad 8: the screen shows a picture again. Since 0.3.24 it stayed dark,
+  because the kernel tried to switch on a display power domain that iBoot
+  leaves off on the iPad 8, and the display waited for it for good
+  (BjoernSchilberg).
 - iPad Pro 9.7-inch: the speakers play out of the box and are the
   default output, at the amplifier gain iOS uses, instead of staying
   silent with the headphones chosen even when nothing is plugged in. The
@@ -147,8 +151,10 @@ is missing or empty.
   activation tool that is not part of Orchard yet, an iPhone 6s registered
   on LTE, sent SMS and carried mobile data at about 33 Mbit/s. The kernel
   appends the uplink trailer Apple's modem firmware needs when the rmnet
-  link asks for it (jeroentrappers). Building the iPhone 6s and 6s Plus
-  firmware needs orchard 0.3.23 or later.
+  link asks for it (jeroentrappers). Wi-Fi keeps working next to the
+  modem: starting the modem no longer switches off the Wi-Fi chip, which
+  had made Wi-Fi disappear on the nightly (li0nic, #690). Building the
+  iPhone 6s and 6s Plus firmware needs orchard 0.3.23 or later.
 - iPhone SE: the loudspeaker, the built-in microphones, the earpiece, the
   headset codec and both cameras with the torch work (Yojx21).
 - iPhone 6 and 6 Plus: the ambient light sensor and the vibration motor
