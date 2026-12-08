@@ -413,6 +413,13 @@ is missing or empty.
   mask, so a desktop can keep content beside it and out of it when the
   phone is turned.
 
+### Install & launch
+
+- A freshly installed system no longer starts with a failed unit:
+  `orchard-ready.path`, which tells the installer the system is ready on
+  its first start, ended `failed` (trigger-limit-hit) in
+  `systemctl --failed` (orchard#486).
+
 ### Simulator
 
 - The simulator starts the GPU desktop again, with its animations (on
@@ -783,7 +790,7 @@ is missing or empty.
   start addresses), instead of refusing. Untested: no boot path into these
   iPads exists yet.
 
-### Install
+### Install & launch
 
 - A system whose release names a ready file (Omarchy A: its PIN screen is
   on) says so on its USB serial console on its first start, so the
@@ -798,7 +805,7 @@ is missing or empty.
   battery, charging, USB serial and USB network work. Tested by
   jeroentrappers.
 
-### Install
+### Install & launch
 
 - The install system can install into a disk file on the computer
   (`orchard install --disk`): it attaches the file over the USB cable as its
@@ -811,7 +818,7 @@ is missing or empty.
 
 ## [0.3.14] - 2026-11-30
 
-### Install
+### Install & launch
 
 - Installs finish again: since 0.3.13 every install stopped at its
   finishing step ("it stopped without finishing"), on every device and
