@@ -32,35 +32,35 @@ recipe = "firmware.json" # Relative to this device.toml; public recipe, not firm
 
 [support]
 status = "supported"
+tested_by = ["Yojx21"]
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04); layer 1 as an overlay plane: ARGB 400x300 at 100,200, NV12 320x240 scaled to 640x480 and ARGB cropped and scaled shown as asked, the primary unchanged after, 120 page flips at 16.67 ms each (linux#286; paulscalise1, RAM boot)
+display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04)
 screen_off = "working" # Blanking puts the LCD to sleep with its backlight off; unblanking restores the same brightness (linux#160; RAM boot, 2026-12-04)
-backlight = "untested"
-gpu_desktop = "untested"
-touch = "untested" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2
-buttons = "untested"
-accelerometer = "untested" # AOP with aopfw-t8010aop; mount-matrix not measured
-gyroscope = "untested" # Same AOP firmware as the accelerometer
+backlight = "working" # 20e200080.backlight brightness control verified in hardware-check
+gpu_desktop = "untested" # powervr binds to 201000000.gpu with gfx-t8010.bin and /dev/dri/renderD128 in hardware-check; full desktop rendering not yet tested
+touch = "working" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2; verified via /dev/input/event1
+buttons = "working" # gpio-keys verified via /dev/input/event0
+accelerometer = "working" # AOP with aopfw-t8010aop; apple-aop-accel verified in hardware-check
+gyroscope = "working" # Same AOP firmware as the accelerometer; apple-aop-gyro verified in hardware-check
 light_sensor = "untested"
 touch_id = "missing"
-storage_read = "untested"
+storage_read = "working" # nvme0n1 read verified in hardware-check
 storage_write = "untested"
-wifi = "untested"
-bluetooth_input = "untested" # Patchram follows the Wi-Fi module vendor (MUR/USI); runs at 3 Mbaud with the phone's own address, which m1n1 copies from the ADT's Bluetooth node: hci0's identity address is that address and the Patchram loads in 0.86 s instead of 1.28 s (m1n1#32, linux#283; paulscalise1, RAM boot, 2026-12-07); no input device tried yet
-bluetooth_audio = "untested"
+wifi = "working" # brcmfmac (BCM4355/10, wlan0) brought up and scanned networks in hardware-check
+bluetooth_input = "untested" # Patchram follows the Wi-Fi module vendor (MUR/USI)
+bluetooth_audio = "untested" # hci0 and BCM.apple,d10-MUR.hcd load cleanly in hardware-check, pairing/audio not yet tested
 cellular = "missing"
-battery = "untested"
-charging = "untested" # SN2400 charger: follows the USB host's grant and the battery temperature, as measured on the iPhone 6s Plus (N66)
+battery = "working" # battery power_supply readings verified in hardware-check
+charging = "working" # SN2400 charger: follows the USB host's grant and the battery temperature; Discharging -> Charging transition verified in hardware-check
 charging_control = "untested" # SN2400 (linux#130, #112): charge end/start thresholds, charge_behaviour and constant_charge_current; seen working on the iPhone 6s and 6s Plus
-suspend = "working" # s2idle: with a wake alarm 10 s ahead, `echo freeze > /sys/power/state` returned after 9.5-10 s, three times in a row (linux#284; paulscalise1, RAM boot, 2026-12-07)
-resume = "working" # wakes from s2idle on the RTC alarm, three of three, the alarm interrupt counting each (linux#284; paulscalise1, RAM boot, 2026-12-07); a key press woke it before
-usb_serial = "untested"
-usb_network = "untested"
+suspend = "untested"
+resume = "untested"
+usb_serial = "working"
+usb_network = "working" # dwc2 gadget usb0 verified in hardware-check
 usb_host = "missing" # Needs the Tristar (cbtl1610) VBUS path on the D2333 PMU; only the iPad's D2365 one exists
 audio_output = "untested" # Loudspeakers on MCA1 through the Maggie FPGA (maggie-t8010.bin from the recipe): the bottom one on the AOP's amplifier, the top one on a CS35L26; UCM Orchard/iphone7. Played on a D10 booted from RAM (linux#76), not yet on a desktop
 audio_input = "untested" # The four built-in microphones on the CS42L71 codec (MCA0). Recorded on a D10 booted from RAM (linux#73), not yet on a desktop
 camera = "untested" # Rear and front cameras on the A10 ISP (t8010_isp), isp-t8010.bin from the recipe. Streamed on a D10 booted from RAM (linux#86)
 video_decode_hevc = "untested" # VXD on for every A10; vxd-deva.bin from the recipe
-# Thermal: die temperature sensors and CPU throttling from 80 C (critical 105 C) for every A10 since linux#263; not tried on this board yet (tested on the J171)
