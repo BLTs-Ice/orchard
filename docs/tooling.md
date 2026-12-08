@@ -120,9 +120,10 @@ board:
 
 ## The installer and the user's orchard
 
-The `orchard` command is one program, from OrchardLinux/tools, installed with
-its `install.sh`; a distribution release's `install.sh` installs it and runs
-`orchard install` for that release. jsonschema is the `validate` extra here and
+Orchard, the app from OrchardLinux/tools (the installer, the launcher and the
+`orchard` command in one), is installed with its `install.sh`; a distribution
+release's `install.sh` installs it and opens it with that system chosen (the
+systems it offers are this repository's `distributions.toml`). jsonschema is the `validate` extra here and
 a development dependency: `python -m orchard.manifests` and the tests validate
 against the schemas; release CI installs `.[validate]`.
 
@@ -139,4 +140,4 @@ against the schemas; release CI installs `.[validate]`.
 
 ## Not planned
 
-Checking attestations on the client (releases are attested and `publish.yml` verifies them), Windows hosts, splitting the tablet desktop into upstream-style packages yet.
+Checking attestations on the client (releases are attested and `promote.yml` verifies them), Windows hosts, splitting the tablet desktop into upstream-style packages yet.
