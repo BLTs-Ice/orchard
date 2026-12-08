@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 9.7-inch: the speakers play out of the box and are the
+  default output, at the amplifier gain iOS uses, instead of staying
+  silent with the headphones chosen even when nothing is plugged in. The
+  headphones take over only while plugged in (danlovaj).
 - 32-bit iPads and iPhones (A5, A6): the USB connection no longer wedges
   when one of the device's USB functions pauses between reads. During
   `orchard install --disk` on an iPad mini 1, every data channel stopped
