@@ -5,8 +5,9 @@
 #   stable  its latest release: releases/latest/download/index.toml
 #   dev     its newest build of main: the release `nightly`'s latest.json
 #           names it, and that release carries index.toml
-# A system without a dev channel offers stable alone; the app's Stable|Dev
-# switch goes away for it.
+# Every system has at least one channel (else it couldn't be installed).
+# The app offers a Stable|Dev choice for a system with both, and names the
+# one channel of a system with one.
 schema = 1
 
 [[distribution]]
