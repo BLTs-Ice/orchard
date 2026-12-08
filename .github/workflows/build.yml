@@ -695,6 +695,18 @@ jobs:
           gh release create nightly pointer/latest.json --prerelease --verify-tag --title "nightly → $name" \
             --notes "Points at the newest dev build, $name (latest.json)."
           echo "Published $name" >> "$GITHUB_STEP_SUMMARY"
+      # The package repository moves its dev kernel packages to this build where
+      # a platform layer changed (OrchardLinux/packages, Follow sources).
+      - name: Tell the package repository
+        env:
+          GH_TOKEN: ${{ secrets.ORCHARD_DISPATCH_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::notice::ORCHARD_DISPATCH_TOKEN is not set: the package repository finds this build at its next scheduled run"
+            exit 0
+          fi
+          timeout -k 5 60 gh api repos/OrchardLinux/packages/dispatches -f event_type=source-updated \
+            -f 'client_payload[repo]=OrchardLinux/orchard'
       - name: Keep only the newest 5 dev builds
         env:
           GH_TOKEN: ${{ github.token }}

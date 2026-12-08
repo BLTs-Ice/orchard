@@ -123,7 +123,7 @@ class CIEfficiency(unittest.TestCase):
         # repository's build and needs no cross-repository token.
         self.assertNotIn('gh workflow run', release)
         self.assertNotIn('/dispatches', release)
-        self.assertNotIn('DISPATCH_TOKEN', workflow)
+        self.assertNotIn('DISPATCH_TOKEN', release)
         self.assertNotIn('nightly=true', release)
         # A push to main is never cancelled by the next one: it may be releasing.
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", workflow)

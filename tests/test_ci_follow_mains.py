@@ -82,6 +82,7 @@ class FollowMains(unittest.TestCase):
         self.assertIn('assets/dev.json', dev)
         self.assertIn("--prerelease", dev)
         self.assertIn(".[5:]", dev)
+        self.assertIn("repos/OrchardLinux/packages/dispatches -f event_type=source-updated", dev)
 
 
 if __name__ == '__main__':
