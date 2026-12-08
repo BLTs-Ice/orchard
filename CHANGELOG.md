@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 9.7-inch: the speakers play out of the box and are the
+  default output, at the amplifier gain iOS uses, instead of staying
+  silent with the headphones chosen even when nothing is plugged in. The
+  headphones take over only while plugged in (danlovaj).
 - Every device with a GPU desktop: WPE WebKit video, as in Omaweb, no
   longer crashes with heap errors when it reads back a video frame's
   planes. With Mesa 27.0.0.12 (brkosebay).
