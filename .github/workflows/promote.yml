@@ -1,0 +1,75 @@
+name: Release a dev build
+# Tagging: a dev build's files, as they are, become release vX in minutes.
+# Nothing is built: the files are the dev build's own, checked against its
+# SHA256SUMS and its build attestation, and the tag goes on the orchard
+# commit it was built from (dev.json). The notes are the Unreleased section
+# of CHANGELOG.md at that commit. Without `build`, the newest dev build.
+#
+#   gh workflow run promote.yml -f version=0.3.26 [-f build=dev-20261208.1432]
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The release's version (0.3.26)
+        required: true
+      build:
+        description: The dev build to release (dev-YYYYMMDD.HHMM); empty for the newest
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: orchard-release
+  cancel-in-progress: false
+jobs:
+  promote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      attestations: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+      BUILD: ${{ inputs.build }}
+    steps:
+      - name: Find the dev build
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::$VERSION is not a version (0.3.26)"; exit 1; }
+          tag="v$VERSION"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "::error::$tag is already released"; exit 1
+          fi
+          build=${BUILD:-$(timeout 60 gh release download nightly --pattern latest.json --output - | jq -r .name)}
+          [[ "$build" =~ ^dev-[0-9]{8}[.][0-9]{4}$ ]] || { echo "::error::$build is not a dev build"; exit 1; }
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "DEV=$build" >> "$GITHUB_ENV"
+      - name: Take its files and check them
+        run: |
+          mkdir assets
+          timeout 900 gh release download "$DEV" --dir assets
+          (cd assets && sha256sum --check --strict SHA256SUMS)
+          commit=$(jq -r .commit assets/dev.json)
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::$DEV's dev.json names no commit"; exit 1; }
+          # Built by this repository's build workflow, from that commit.
+          timeout 120 gh attestation verify assets/SHA256SUMS --repo "$GH_REPO" \
+            --signer-workflow "$GH_REPO/.github/workflows/build.yml"
+          echo "COMMIT=$commit" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ env.COMMIT }}
+          path: source
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - name: Tag and publish
+        run: |
+          notes=$(awk 'index($0, "## ") == 1 { p = ($0 == "## Unreleased"); next } p' source/CHANGELOG.md | sed '/[^[:space:]]/,$!d')
+          {
+            printf '%s\n\n' "$notes"
+            printf 'Dev build %s: orchard %s' "$DEV" "$COMMIT"
+            jq -r '.sources | to_entries | map(select(.key != "orchard") | "\(.key) \(.value)") | join(", ") | if . == "" then "" else ", " + . end' assets/dev.json
+          } > notes.md
+          gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$COMMIT" --silent
+          timeout 900 gh release create "$TAG" assets/* --verify-tag --latest --title "$TAG" --notes-file notes.md
+          echo "Released $TAG from $DEV ($COMMIT)" >> "$GITHUB_STEP_SUMMARY"
