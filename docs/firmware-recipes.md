@@ -17,6 +17,11 @@ implements.
     kernelcache from another pinned restore image (same fields as `ipsw`),
     for firmware the board's own image doesn't have in the build its driver
     was written for (A8 GPU firmware below);
+    or `{"rootfs": path, "range": [offset, bytes], "restore": {…}}`: that
+    range of a system file of another pinned restore image, for data the
+    board's own image keeps where it can't be read at random (the A11
+    camera's set-files below). Only the blocks that hold the range are
+    fetched;
   - `device` (optional): the same file's path on a running iPadOS, or
     `{"kernelcache": "active"}`.
   An optional `sha256` pins the input. An input from another restore image
@@ -102,10 +107,13 @@ recipe. Where a new device's firmware usually is:
 | Touch | `usr/share/firmware/multitouch/<Board>.mtprops` |
 | Video encoder (A10) | AppleAVE2 in iOS 14's kernelcache (`ave2-firmware-from-kernelcache@1`). iOS 15 ships a later build in `Firmware/ave/`, which the driver doesn't speak |
 | SmartIO, video decoder | the kernelcache (`smartio-from-kernelcache@1`, `im4p-payload@1`) |
+| Video encoder (A11) | the "cronus" image of AppleAVE2 in the iPhone10,5 kernelcache of iOS 14.5 (18E199), where the kext is merged into the kernel (`ave2-firmware-from-kernelcache@1`, a `restore` input) |
 | Camera ISP (iPhone 5, N42) | `System/Library/Caches/com.apple.dyld/dyld_shared_cache_armv7s` in iOS 8.4.1 (12H321) contains `/System/Library/PrivateFrameworks/H4ISPServices.framework/H4ISPServices`. Its `H4ISPFIRMWARE` and `H4ISPSETFILE` sections supply the firmware and 31 module set-files. |
 | Camera ISP (A10) | `System/Library/PrivateFrameworks/H9ISPServices.framework/adc-<name>.bin.gz` (`gunzip@1`), `hephaestus` on the iPhone 7 |
 | Camera ISP (A9) | `System/Library/PrivateFrameworks/H6ISPServices.framework/adc-<name>.bin.gz` (`gunzip@1`), `poseidon` on the iPhone 6s (version 13.42.00, "h8isp") |
 | Camera set-files (A9) | arrays in `H6ISP.mediacapture` in the dyld shared cache, `System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.<n>` (`isp-setfiles-from-dyld-cache@1`); on iOS 15.8.8 the image's code is in `.2` and its data in `.4` |
+| Camera ISP (A11) | the payload of `Firmware/isp_bni/adc-<name>.im4p` (`im4p-payload@1`), `nike-d21` on the iPhone 8 Plus |
+| Camera set-files (A11) | arrays in the dyld shared cache, as on the A9. iOS 16 keeps the cache in the cryptex image, a deflated archive member that can't be read at random; the same bytes are in `System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64` of iOS 14.5 (18E199), from which each set-file is a pinned `range` of a `restore` input (`copy@1`). The iPhone 8 Plus's sensors are 5221 (rear), 4221 (telephoto) and 9251 (front); the driver picks version `_01` or `_02` by the platform id |
 
 Then:
 

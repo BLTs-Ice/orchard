@@ -165,6 +165,25 @@
             },
             {
               "type": "object",
+              "description": "A hash-pinned range of a system file of another pinned restore image: data the board's own image keeps where it cannot be read at random (the dyld cache, in the cryptex image since iOS 16).",
+              "required": ["rootfs", "range", "restore"],
+              "additionalProperties": false,
+              "properties": {
+                "rootfs": {"$ref": "#/$defs/relative"},
+                "range": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {"type": "integer", "minimum": 0},
+                    {"type": "integer", "minimum": 1}
+                  ]
+                },
+                "restore": {"$ref": "#/$defs/ipsw"}
+              }
+            },
+            {
+              "type": "object",
               "description": "A board's kernelcache from another pinned restore image, for firmware that board's own image lacks or holds in a build the driver was not written for.",
               "required": [
                 "kernelcache",

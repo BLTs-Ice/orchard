@@ -93,6 +93,121 @@
         "zip": "Firmware/isp_bni/adc-nike-d21.im4p"
       },
       "sha256": "b530895f5c4f41ae1241c6560a6eb6623654cf982469a34bfe5c708572b243d6"
+    },
+    "kernelcache-d211ap-18E199": {
+      "ipsw": {
+        "kernelcache": "d211ap",
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17718/AD962F87-1645-410A-8BED-659CBB0449EB/iPhone_5.5_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5289403947,
+          "sha256": "75625e3ead5438b53523df3d4e53460eac06a8e3e99d6d18b2a802a9577a4e51"
+        }
+      },
+      "sha256": "6154cef9b5d4a92c087c621b1664a37a3a85a0c04529d0c1b7272908fedf2606"
+    },
+    "isp-set-5221_01": {
+      "ipsw": {
+        "rootfs": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+        "range": [
+          1470095360,
+          18656
+        ],
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17718/AD962F87-1645-410A-8BED-659CBB0449EB/iPhone_5.5_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5289403947,
+          "sha256": "75625e3ead5438b53523df3d4e53460eac06a8e3e99d6d18b2a802a9577a4e51"
+        }
+      },
+      "sha256": "ec8dde1b5046c1d65fb1cb0d66e7f40ef62f7c893f9ccaadb21e164837cac429"
+    },
+    "isp-set-5221_02": {
+      "ipsw": {
+        "rootfs": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+        "range": [
+          1470115840,
+          18544
+        ],
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17718/AD962F87-1645-410A-8BED-659CBB0449EB/iPhone_5.5_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5289403947,
+          "sha256": "75625e3ead5438b53523df3d4e53460eac06a8e3e99d6d18b2a802a9577a4e51"
+        }
+      },
+      "sha256": "4df3ff76e02b52012cb7a046efe7784a8d1b9467fed93d35deb9d3abf4a20a80"
+    },
+    "isp-set-4221_01": {
+      "ipsw": {
+        "rootfs": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+        "range": [
+          1470136320,
+          18656
+        ],
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17718/AD962F87-1645-410A-8BED-659CBB0449EB/iPhone_5.5_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5289403947,
+          "sha256": "75625e3ead5438b53523df3d4e53460eac06a8e3e99d6d18b2a802a9577a4e51"
+        }
+      },
+      "sha256": "7935cf968afd0098b5867a88d4a9256c37b686622601c2338ff1fa56891fbaa6"
+    },
+    "isp-set-4221_02": {
+      "ipsw": {
+        "rootfs": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+        "range": [
+          1470156800,
+          18544
+        ],
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17718/AD962F87-1645-410A-8BED-659CBB0449EB/iPhone_5.5_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5289403947,
+          "sha256": "75625e3ead5438b53523df3d4e53460eac06a8e3e99d6d18b2a802a9577a4e51"
+        }
+      },
+      "sha256": "80f60499d1823dcf60339585104108642a70b7ee311887307459a3c6f02d7fa8"
+    },
+    "isp-set-9251_01": {
+      "ipsw": {
+        "rootfs": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+        "range": [
+          1470218240,
+          42420
+        ],
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17718/AD962F87-1645-410A-8BED-659CBB0449EB/iPhone_5.5_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5289403947,
+          "sha256": "75625e3ead5438b53523df3d4e53460eac06a8e3e99d6d18b2a802a9577a4e51"
+        }
+      },
+      "sha256": "15b46e53bda15dd956b883ae7bac0c488b9b4bb8f07401f97d03cc09392ff347"
+    },
+    "isp-set-9251_02": {
+      "ipsw": {
+        "rootfs": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64",
+        "range": [
+          1470263296,
+          42476
+        ],
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17718/AD962F87-1645-410A-8BED-659CBB0449EB/iPhone_5.5_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5289403947,
+          "sha256": "75625e3ead5438b53523df3d4e53460eac06a8e3e99d6d18b2a802a9577a4e51"
+        }
+      },
+      "sha256": "7e031b6700d217e3504cd63b9505a106e9b1587831736d2f0da89e5f95a01f5c"
     }
   },
   "outputs": [
@@ -304,6 +419,76 @@
         {
           "step": "im4p-payload@1",
           "input": "adc-nike-d21.im4p"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8015-set-5221_01.bin",
+      "sha256": "ec8dde1b5046c1d65fb1cb0d66e7f40ef62f7c893f9ccaadb21e164837cac429",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "isp-set-5221_01"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8015-set-5221_02.bin",
+      "sha256": "4df3ff76e02b52012cb7a046efe7784a8d1b9467fed93d35deb9d3abf4a20a80",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "isp-set-5221_02"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8015-set-4221_01.bin",
+      "sha256": "7935cf968afd0098b5867a88d4a9256c37b686622601c2338ff1fa56891fbaa6",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "isp-set-4221_01"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8015-set-4221_02.bin",
+      "sha256": "80f60499d1823dcf60339585104108642a70b7ee311887307459a3c6f02d7fa8",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "isp-set-4221_02"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8015-set-9251_01.bin",
+      "sha256": "15b46e53bda15dd956b883ae7bac0c488b9b4bb8f07401f97d03cc09392ff347",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "isp-set-9251_01"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/isp-t8015-set-9251_02.bin",
+      "sha256": "7e031b6700d217e3504cd63b9505a106e9b1587831736d2f0da89e5f95a01f5c",
+      "steps": [
+        {
+          "step": "copy@1",
+          "input": "isp-set-9251_02"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/ave-t8015.bin",
+      "sha256": "966cb3a5f3913eaf38d9b9751dee9a54b3a3e1b3f71e092873bc00ae83f99f0c",
+      "steps": [
+        {
+          "step": "ave2-firmware-from-kernelcache@1",
+          "input": "kernelcache-d211ap-18E199"
         }
       ]
     }
