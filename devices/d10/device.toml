@@ -35,32 +35,32 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04); layer 1 as an overlay plane: ARGB 400x300 at 100,200, NV12 320x240 scaled to 640x480 and ARGB cropped and scaled shown as asked, the primary unchanged after, 120 page flips at 16.67 ms each (linux#286; paulscalise1, RAM boot)
+display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04); layer 1 as an overlay plane: ARGB 400x300 at 100,200, NV12 320x240 scaled to 640x480 and ARGB cropped and scaled shown as asked, the primary unchanged after, 120 page flips at 16.67 ms each (linux#286; paulscalise1, RAM boot). On the installed system labwc runs on it (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
 screen_off = "working" # Blanking puts the LCD to sleep with its backlight off; unblanking restores the same brightness (linux#160; RAM boot, 2026-12-04)
-backlight = "untested"
-gpu_desktop = "untested"
+backlight = "working" # brightness 200 of 2047 dims the panel visibly and 2047 restores it (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
+gpu_desktop = "working" # labwc draws through Zink on the PowerVR Vulkan driver, and the GPU runtime-suspends at idle with no GPU errors in the kernel log (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
 touch = "untested" # Shared iPhone 7 touchscreen node; D10.mtprops profile C1F5D,2
 buttons = "untested"
-accelerometer = "untested" # AOP with aopfw-t8010aop; mount-matrix not measured
+accelerometer = "working" # AOP with aopfw-t8010aop: reads 9.64 m/s² on z with the phone lying flat (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08); mount-matrix not measured
 gyroscope = "untested" # Same AOP firmware as the accelerometer
 light_sensor = "untested"
 touch_id = "missing"
-storage_read = "untested"
-storage_write = "untested"
-wifi = "untested"
+storage_read = "working" # boots from internal storage, and 64 MiB written, caches dropped, read back with the same SHA-256 (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
+storage_write = "working" # same test as storage_read (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
+wifi = "working" # connected with NetworkManager, HTTPS works (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
 bluetooth_input = "untested" # Patchram follows the Wi-Fi module vendor (MUR/USI); runs at 3 Mbaud with the phone's own address, which m1n1 copies from the ADT's Bluetooth node: hci0's identity address is that address and the Patchram loads in 0.86 s instead of 1.28 s (m1n1#32, linux#283; paulscalise1, RAM boot, 2026-12-07); no input device tried yet
 bluetooth_audio = "untested"
 cellular = "missing"
-battery = "untested"
+battery = "working" # capacity and status read (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
 charging = "untested" # SN2400 charger: follows the USB host's grant and the battery temperature, as measured on the iPhone 6s Plus (N66)
 charging_control = "untested" # SN2400 (linux#130, #112): charge end/start thresholds, charge_behaviour and constant_charge_current; seen working on the iPhone 6s and 6s Plus
 suspend = "working" # s2idle: with a wake alarm 10 s ahead, `echo freeze > /sys/power/state` returned after 9.5-10 s, three times in a row (linux#284; paulscalise1, RAM boot, 2026-12-07)
 resume = "working" # wakes from s2idle on the RTC alarm, three of three, the alarm interrupt counting each (linux#284; paulscalise1, RAM boot, 2026-12-07); a key press woke it before
-usb_serial = "untested"
-usb_network = "untested"
+usb_serial = "working" # the host gets a login prompt on its ttyACM (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
+usb_network = "working" # SSH over the USB network (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
 usb_host = "missing" # Needs the Tristar (cbtl1610) VBUS path on the D2333 PMU; only the iPad's D2365 one exists
-audio_output = "untested" # Loudspeakers on MCA1 through the Maggie FPGA (maggie-t8010.bin from the recipe): the bottom one on the AOP's amplifier, the top one on a CS35L26; UCM Orchard/iphone7. Played on a D10 booted from RAM (linux#76), not yet on a desktop
-audio_input = "untested" # The four built-in microphones on the CS42L71 codec (MCA0). Recorded on a D10 booted from RAM (linux#73), not yet on a desktop
+audio_output = "working" # Loudspeakers on MCA1 through the Maggie FPGA (maggie-t8010.bin from the recipe): the bottom one on the AOP's amplifier, the top one on a CS35L26; UCM Orchard/iphone7. Played on a D10 booted from RAM (linux#76). On the desktop, a 1 kHz tone played through the PipeWire Speakers sink reaches the built-in microphone 28 dB over the background, against 3.7 dB in a silent recording (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
+audio_input = "working" # The four built-in microphones on the CS42L71 codec (MCA0). Recorded on a D10 booted from RAM (linux#73). On the desktop, the loopback test of audio_output: the Internal Microphone source records the speaker tone (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
 camera = "untested" # Rear and front cameras on the A10 ISP (t8010_isp), isp-t8010.bin from the recipe. Streamed on a D10 booted from RAM (linux#86)
-video_decode_hevc = "untested" # VXD on for every A10; vxd-deva.bin from the recipe
+video_decode_hevc = "working" # VXD on for every A10; vxd-deva.bin from the recipe. VA-API through libva-v4l2-request in FFmpeg: 720p HEVC frames match the software decoder, except the last one or two, which come out black until packages#62 (paulscalise1, installed Omarchy A with linux-orchard-apple-16k 0.3.24, 2026-12-08)
 # Thermal: die temperature sensors and CPU throttling from 80 C (critical 105 C) for every A10 since linux#263; not tried on this board yet (tested on the J171)
