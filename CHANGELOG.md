@@ -13,6 +13,9 @@ is missing or empty.
 
 ### Devices
 
+- Every device with a GPU desktop: WPE WebKit video, as in Omaweb, no
+  longer crashes with heap errors when it reads back a video frame's
+  planes. With Mesa 27.0.0.12 (brkosebay).
 - iPhone 8, 8 Plus and X (A11): Mesa 27.0.0.11 has the first driver for
   their GPU, OpenGL ES 3.2 and Vulkan through the kernel's A11 GPU driver.
   On an iPhone 8 Plus, OpenGL ES 3.2 and Vulkan pass basic tests
@@ -424,6 +427,11 @@ is missing or empty.
 
 ### Install & launch
 
+- A9X iPad Pros start an installed system from internal storage:
+  `orchard launch` no longer stops with "this loader has no storage
+  support for the device", as m1n1 now reads their storage. On an iPad Pro
+  9.7-inch, Omarchy A installed on internal storage starts from there
+  (danlovaj, m1n1#33).
 - A freshly installed system no longer starts with a failed unit:
   `orchard-ready.path`, which tells the installer the system is ready on
   its first start, ended `failed` (trigger-limit-hit) in
