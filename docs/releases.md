@@ -5,7 +5,9 @@ Orchard app (OrchardLinux/tools) with that system chosen.
 
 The systems the app offers are listed in [`distributions.toml`](../distributions.toml):
 each one's name, repository, channels (`stable`: its latest release; `dev`: the
-build its `nightly` release names) and wordmark. Every build of orchard
+build its `nightly` release names; the first is the default) and wordmark. Each
+channel names the orchard its devices get and keep following: `dev`, orchard's
+newest dev build (the default), or `latest`, orchard's newest release. Every build of orchard
 publishes the list, so adding a system or a channel there reaches every
 installed app with the next dev build, without a new app.
 

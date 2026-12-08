@@ -21,10 +21,15 @@ class DistributionsTest(unittest.TestCase):
                 self.assertRegex(d["id"], r"^[a-z0-9-]+$")
                 self.assertTrue(d["name"].strip())
                 self.assertRegex(d["repository"], r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
-                # At least one channel, or it couldn't be installed.
-                self.assertTrue(d["channels"])
-                self.assertEqual(len(d["channels"]), len(set(d["channels"])))
-                self.assertTrue(set(d["channels"]) <= {"stable", "dev"})
+                # At least one channel, or it couldn't be installed; the
+                # first is the default. Each names the orchard it gets.
+                names = [c["name"] for c in d["channels"]]
+                self.assertTrue(names)
+                self.assertEqual(len(names), len(set(names)))
+                self.assertTrue(set(names) <= {"stable", "dev"})
+                for c in d["channels"]:
+                    self.assertTrue(set(c) <= {"name", "orchard"})
+                    self.assertIn(c.get("orchard", "dev"), {"dev", "latest"})
                 if "wordmark" in d:
                     self.assertTrue(d["wordmark"].strip().startswith("<svg"))
 
