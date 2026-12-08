@@ -31,7 +31,7 @@ status = "supported"
 # this board with Orchard: "untested" means a driver binds through the shared A12
 # device tree, as it does on the iPhone XR.
 [features]
-display = "untested" # Boot loader's framebuffer, shared A12 file
+display = "untested" # Boot loader's framebuffer, shared A12 file; disp0_hilo left to iBoot as on the J171A, whose picture was lost from linux#159 until linux#296 (t8020-ipad8.dtsi)
 screen_off = "untested" # omarchy-powerd darkens the PMIC backlight
 backlight = "untested" # PMIC D2652 level at 0x1e00, capped where iOS stops (shared A12 iPad file)
 gpu_desktop = "missing"

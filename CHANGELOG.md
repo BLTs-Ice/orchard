@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPad Air 2: the whole tablet no longer freezes silently while Firefox
+  runs. m1n1 keeps the CPU's NEON/FP clock forced on, which stopped the
+  freeze on a J81; the A8 devices (iPhone 6 and 6 Plus, iPod touch 6,
+  iPad mini 4) have the same core and get the same setting (thtro).
 - iPhone XS, XS Max and XS Max (China): iBoot now loads the GPU firmware
   (from iOS 16.6.1, as on the iPhone XR), so the GPU comes up and the
   desktop can draw on it. Before, their boot recipe left the firmware out
