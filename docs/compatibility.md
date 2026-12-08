@@ -53,7 +53,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad 7 (Cellular)](devices/j172.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 7 (Wi-Fi)](devices/j171.md) | A10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [jerricky26](https://github.com/jerricky26) |
 | [iPhone 7 (Intel)](devices/d101.md) | A10 | ✅ | ✅ | ✅ | ✅ | 🤔 | 🤔 | ✅ | ✅ | 🤔 | [n0rpan](https://github.com/n0rpan), [damianopals22-maker](https://github.com/damianopals22-maker), [Quibus7](https://github.com/Quibus7), [Hamburger19](https://github.com/Hamburger19) |
-| [iPhone 7 (Qualcomm)](devices/d10.md) | A10 | 🤔 | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [Yojx21](https://github.com/Yojx21) |
+| [iPhone 7 (Qualcomm)](devices/d10.md) | A10 | 🤔 | ✅ | ✅ | ✅ | 🤔 | ✅ | ✅ | 🤔 | ✅ | [Yojx21](https://github.com/Yojx21) |
 | [iPhone 7 Plus (Intel)](devices/d111.md) | A10 | ✅ | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [tisDDM](https://github.com/tisDDM), [kfei](https://github.com/kfei) |
 | [iPhone 7 Plus (Qualcomm)](devices/d11.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [Apple TV 4K (1st generation)](devices/j105a.md) | A10X | 🤔 | ❌ | – | ❌ | 🤔 | ❌ | – | 🤔 | – | [Nokiazg](https://github.com/Nokiazg) |
