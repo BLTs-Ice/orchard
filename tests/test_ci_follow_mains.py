@@ -80,7 +80,8 @@ class FollowMains(unittest.TestCase):
         dev = job(workflow, 'dev')
         self.assertIn('name="dev-$(date -u +%Y%m%d.%H%M)"', dev)
         self.assertIn('assets/dev.json', dev)
-        self.assertIn('--prerelease', dev)
+        self.assertIn("--prerelease", dev)
+        self.assertIn(".[5:]", dev)
 
 
 if __name__ == '__main__':

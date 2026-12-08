@@ -652,7 +652,7 @@ jobs:
   dev:
     # Every dev build is its own pre-release, dev-YYYYMMDD.HHMM (UTC), of every
     # component as it is on the mains of orchard, linux and m1n1 (dev.json says
-    # which commits); dev builds older than 14 days go, the newest always stays.
+    # which commits); only the newest 5 are kept.
     # The release `nightly` points at the newest (latest.json) for what still
     # reads it (ci/reuse_kernel.py, pongo-check, distribution builds, tools),
     # until they read the dev builds themselves. GitHub's "latest" release
@@ -695,17 +695,19 @@ jobs:
           gh release create nightly pointer/latest.json --prerelease --verify-tag --title "nightly → $name" \
             --notes "Points at the newest dev build, $name (latest.json)."
           echo "Published $name" >> "$GITHUB_STEP_SUMMARY"
-      - name: Remove dev builds and nightlies older than 14 days
+      - name: Keep only the newest 5 dev builds
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          # Only the newest is read (kernel and Pongo reuse, the packages); an
+          # older working state is a tagged release, not an old dev build.
+          gh release list --limit 1000 --json tagName --jq '[.[].tagName | select(test("^dev-[0-9]{8}[.][0-9]{4}$"))] | sort | reverse | .[5:] | .[]' |
+            while read -r tag; do gh release delete "$tag" --cleanup-tag --yes; done
+          # The nightlies from before dev builds go after 14 days, as they always did.
           cutoff=$(date -u -d '14 days ago' +%Y%m%d)
-          newest=$(gh release list --limit 1000 --json tagName --jq '[.[].tagName | select(test("^dev-[0-9]{8}[.][0-9]{4}$"))] | sort | last')
           gh release list --limit 1000 --json tagName --jq '.[].tagName' |
-            grep -E '^(dev-[0-9]{8}[.][0-9]{4}|nightly-[0-9]{8}-[0-9a-f]{12})$' | while read -r tag; do
-              day=${tag#*-}; day=${day:0:8}
-              if [[ "$day" < "$cutoff" && "$tag" != "$newest" ]]; then
-                gh release delete "$tag" --cleanup-tag --yes
-              fi
+            grep -E '^nightly-[0-9]{8}-[0-9a-f]{12}$' | while read -r tag; do
+              day=${tag#nightly-}; day=${day%%-*}
+              if [[ "$day" < "$cutoff" ]]; then gh release delete "$tag" --cleanup-tag --yes; fi
             done
