@@ -13,6 +13,16 @@ is missing or empty.
 
 ### Devices
 
+- iPad Pro 9.7-inch and 12.9-inch (first generation, A9X): Omarchy A can
+  be installed. The kernel kept their internal storage read-only from its
+  bring-up, so the installer stopped with "Writing the partition table
+  failed: Operation not permitted" after iPadOS had made room
+  (orchard#661). The storage now runs with the same settings as on the
+  A9, where installs work.
+- iPad Air 2 (A8X): geometry-heavy scenes, such as glmark2's refract and
+  terrain, hang the GPU once and then run, instead of hanging on every run.
+  After the first hang the kernel gives new GPU work more parameter memory
+  (thtro, orchard#581).
 - iPhone 7 and iPhone 7 Plus: the touchscreen works when the system takes
   longer than 30 seconds to mount its root file system. The kernel had
   switched the unused touch supply off by then, and the controller then
