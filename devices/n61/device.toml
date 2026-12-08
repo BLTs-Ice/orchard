@@ -26,22 +26,22 @@ recipe = "firmware.json" # The GPU firmware comes from this board's pinned IPSW.
 
 [support]
 status = "supported"
-tested_by = ["Yojx21", "amethyst-oak", "jeroentrappers", "tcballard"] # issue #61; GPU in #196; hardware-check + SN2400 battery/charging 2026-11-28; screen_off, buttons, charging_control, audio, camera, suspend/resume in RAM hardware-check 2026-12-07
+tested_by = ["Yojx21", "amethyst-oak", "jeroentrappers", "tcballard"] # issue #61; GPU in #196; hardware-check + SN2400 battery/charging 2026-11-28; screen_off, buttons, charging_control, audio, camera, suspend/resume in RAM hardware-check 2026-12-07; GPU desktop, storage write, buttons, audio and cameras on installed Omarchy A (tcballard, orchard#680, 2026-12-07)
 
 # States: working, untested, missing, none (features.toml).
 [features]
 display = "working" # The minimal-boot framebuffer console was visible on the LCD; 750x1334 apple-adbe DSI-1 in RAM hardware-check (2026-11-28).
 screen_off = "working" # fb0/blank=1 and 20e200010.backlight bl_power=4 (actual_brightness=0) darkened panel cleanly and restored 1521 (RAM hardware-check, Yojx21, 2026-12-07)
 backlight = "working" # 20e200010.backlight dimmed to 511/2047 and restored to 1545/2047 (RAM hardware-check 2026-11-28)
-gpu_desktop = "untested" # GPU driver, Vulkan and GPU buffers on the display pass here (jeroentrappers, #196); the desktop itself not yet run on the GPU
+gpu_desktop = "working" # GPU driver, Vulkan and GPU buffers on the display pass here (jeroentrappers, #196); labwc and Quickshell run on the GPU through Zink on the PowerVR Vulkan driver (tcballard, installed Omarchy A, nightly, orchard#680, 2026-12-07)
 touch = "working" # Taps and swipes produced raw evdev contacts/releases in minimal-boot.
-buttons = "working" # gpio-keys (/dev/input/event0): KEY_MUTE, KEY_VOLUMEDOWN, KEY_VOLUMEUP, KEY_POWER and KEY_HOMEPAGE each reported press and release (RAM hardware-check, Yojx21, 2026-12-07)
+buttons = "working" # gpio-keys (/dev/input/event0): KEY_MUTE, KEY_VOLUMEDOWN, KEY_VOLUMEUP, KEY_POWER and KEY_HOMEPAGE each reported press and release (RAM hardware-check, Yojx21, 2026-12-07); on the installed desktop the Home button and the mute switch work with omarchy-powerd and omarchy-mute-switch (tcballard, installed Omarchy A, nightly, orchard#680, 2026-12-07)
 accelerometer = "missing"
 gyroscope = "missing"
 light_sensor = "working" # CT819 on i2c2 reports live lux readings (tcballard, linux#233, N61); ADT values checked against the N61 and N56 device trees; m1n1 passes the calibration through the als0 alias
 touch_id = "missing"
 storage_read = "working" # ANS1 asp0n1 (64 GB), 1 GiB read in 3 s, all namespaces read-only, no faults (RAM hardware-check 2026-11-28)
-storage_write = "untested" # Same ANS1 and asp driver as the N102
+storage_write = "working" # Same ANS1 and asp driver as the N102; Omarchy A installed on internal storage takes pacman upgrades and file writes (tcballard, installed Omarchy A, nightly, orchard#680, 2026-12-07)
 wifi = "working" # BCM4345/5 (tempranillo): firmware loads, scan finds 13 networks, WPA2 associates, DHCP + gateway ping 0% loss (RAM hardware-check 2026-11-28)
 bluetooth_input = "untested" # BCM4345B0 hci0 binds and loads BCM.apple,n61-TDK.hcd (build 2399); pairing untested
 bluetooth_audio = "untested"
@@ -54,7 +54,7 @@ resume = "working" # woke via button (pm_wakeup_irq=59) with display, touch (che
 usb_serial = "working"
 usb_network = "working" # usb0 (172.16.42.1/30) up in RAM hardware-check (2026-11-28)
 usb_host = "missing"
-audio_output = "working" # CS35L19 loudspeaker ("iPhone Speaker" ALSA card 0, pcmC0D0p): 880 Hz sine playback at 48 kHz 2ch S16_LE (RAM hardware-check, Yojx21, 2026-12-07)
-audio_input = "working" # CS42L67 built-in microphone ("iPhone Microphone" ALSA card 1, pcmC1D0c): recorded loudspeaker 880 Hz tone at 48.48x (33.7 dB) over ambient (0.010182 -> 0.493610) at 48 kHz 2ch S16_LE (RAM hardware-check, Yojx21, 2026-12-07)
-camera = "working" # t8010_isp with isp-s5l8960x.bin (default tuning): Rear (/dev/video0) and Front (/dev/video1) each streamed 10/10 1280x720 NV12 frames (1382400 B; Rear Y mean 93.7 at 6.4 fps, Front Y mean 111.9 at 11.8 fps) with zero ISP/DART faults (RAM hardware-check, Yojx21, 2026-12-07); rear autofocus: the D2186 cam-focus LDO powers the lens actuator, and the ISP's autofocus moves the lens (AF_FOCUS_POS_GET 0x00 -> 0x8e) (linux#285; tcballard, 2026-12-07)
+audio_output = "working" # CS35L19 loudspeaker ("iPhone Speaker" ALSA card 0, pcmC0D0p): 880 Hz sine playback at 48 kHz 2ch S16_LE (RAM hardware-check, Yojx21, 2026-12-07); also plays on the installed desktop (tcballard, installed Omarchy A, nightly, orchard#680, 2026-12-07)
+audio_input = "working" # CS42L67 built-in microphone ("iPhone Microphone" ALSA card 1, pcmC1D0c): recorded loudspeaker 880 Hz tone at 48.48x (33.7 dB) over ambient (0.010182 -> 0.493610) at 48 kHz 2ch S16_LE (RAM hardware-check, Yojx21, 2026-12-07); also records on the installed desktop: pw-record, 87040 samples, peak 1600, RMS 281.7 (tcballard, installed Omarchy A, nightly, orchard#680, 2026-12-07)
+camera = "working" # t8010_isp with isp-s5l8960x.bin (default tuning): Rear (/dev/video0) and Front (/dev/video1) each streamed 10/10 1280x720 NV12 frames (1382400 B; Rear Y mean 93.7 at 6.4 fps, Front Y mean 111.9 at 11.8 fps) with zero ISP/DART faults (RAM hardware-check, Yojx21, 2026-12-07); rear autofocus: the D2186 cam-focus LDO powers the lens actuator, and the ISP's autofocus moves the lens (AF_FOCUS_POS_GET 0x00 -> 0x8e) (linux#285; tcballard, 2026-12-07); on the installed desktop both cameras stream 1280x720 NV12 at 15-30 fps in omacam 0.1.1 (tcballard, installed Omarchy A, nightly, orchard#680, 2026-12-07)
 video_decode_hevc = "missing"
