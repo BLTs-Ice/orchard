@@ -32,6 +32,7 @@ recipe = "firmware.json" # Relative to this device.toml; public recipe, not firm
 
 [support]
 status = "supported"
+tested_by = ["paulscalise1"] # linux#160, #284, #286 and m1n1#32: RAM boots (2026-12-04 to 2026-12-07); orchard#677: installed Omarchy A with linux-orchard-apple-16k 0.3.24 (2026-12-08)
 
 # States: working, untested, missing, none (features.toml).
 [features]
