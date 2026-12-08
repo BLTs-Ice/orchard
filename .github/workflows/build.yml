@@ -556,11 +556,15 @@ jobs:
           # Source keys of each platform's kernel, m1n1 and the tools: a distribution build
           # with the same state uses these instead of building them.
           python ci/keys.py --output out/publication/component-keys.json apple-16k apple-4k apple-armv7
-          # The source as built: with the locks follow_mains wrote (a dev build's
-          # linux and m1n1 mains), so a build from it reuses this build's kernel
-          # and m1n1 (their source keys match) instead of compiling them.
-          git add -u
-          git archive --format=tar.gz -o out/publication/orchard-source.tar.gz "$(git write-tree)"
+          # The source as built: this commit (its id stays in the archive, for
+          # git get-tar-commit-id), with the files the build changed after it
+          # appended (the locks follow_mains wrote: a dev build's linux and m1n1
+          # mains). Unpacked, the later copy wins, so a build from it reuses this
+          # build's kernel and m1n1 (their source keys match).
+          git archive --format=tar -o out/orchard-source.tar HEAD
+          git diff --name-only HEAD | tar -rf out/orchard-source.tar -T -
+          gzip -n -c out/orchard-source.tar > out/publication/orchard-source.tar.gz
+          rm out/orchard-source.tar
           # The device catalog as of this commit (catalog.json and the archive it names,
           # as catalog-v1 carries main's): a release's is what orchardlinux.org shows.
           python tools/catalog/generate publish --output out/publication --commit "$GITHUB_SHA"
