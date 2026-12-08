@@ -46,7 +46,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone SE](devices/n69.md) | A9, TSMC | 🤔 | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [higorhgon](https://github.com/higorhgon), [RemoPro](https://github.com/RemoPro) |
 | [iPad Pro 12.9-inch (Cellular)](devices/j99a.md) | A9X | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad Pro 12.9-inch (Wi-Fi)](devices/j98a.md) | A9X | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
-| [iPad Pro 9.7-inch (Cellular)](devices/j128.md) | A9X | 🤔 | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | [danlovaj](https://github.com/danlovaj) |
+| [iPad Pro 9.7-inch (Cellular)](devices/j128.md) | A9X | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | [danlovaj](https://github.com/danlovaj) |
 | [iPad Pro 9.7-inch (Wi-Fi)](devices/j127.md) | A9X | 🤔 | ❌ | 🤔 | ❌ | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 6 (Cellular)](devices/j72b.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | [pawelwos](https://github.com/pawelwos) |
 | [iPad 6 (Wi-Fi)](devices/j71b.md) | A10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [henrikklee](https://github.com/henrikklee), [stuart902](https://github.com/stuart902), [dl-alexandre](https://github.com/dl-alexandre), [tiktop101](https://github.com/tiktop101) |
