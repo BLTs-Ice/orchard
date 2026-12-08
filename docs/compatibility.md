@@ -36,7 +36,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad Air 2 (Wi-Fi)](devices/j81.md) | A8X | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav), [mattonik](https://github.com/mattonik) |
 | [iPad 5 (Cellular)](devices/j72s.md) | A9, Samsung | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 5 (Cellular)](devices/j72t.md) | A9, TSMC | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
-| [iPad 5 (Wi-Fi)](devices/j71s.md) | A9, Samsung | ✅ | ✅ | ✅ | ✅ | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | [abc2cb](https://github.com/abc2cb) |
+| [iPad 5 (Wi-Fi)](devices/j71s.md) | A9, Samsung | ✅ | ✅ | ✅ | ✅ | ✅ | 🤔 | ✅ | 🤔 | 🤔 | [abc2cb](https://github.com/abc2cb), [ArtCraftElectronics](https://github.com/ArtCraftElectronics) |
 | [iPad 5 (Wi-Fi)](devices/j71t.md) | A9, TSMC | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [brkosebay](https://github.com/brkosebay) |
 | [iPhone 6s](devices/n71.md) | A9, Samsung | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🤔 | ✅ | ✅ | [Not-A-Lawyer](https://github.com/Not-A-Lawyer), [markxmayer](https://github.com/markxmayer), [FarzadHayat](https://github.com/FarzadHayat) |
 | [iPhone 6s](devices/n71m.md) | A9, TSMC | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [jeroentrappers](https://github.com/jeroentrappers), [roycef](https://github.com/roycef), [RemoPro](https://github.com/RemoPro), [li0nic](https://github.com/li0nic) |
@@ -57,13 +57,13 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 7 Plus (Intel)](devices/d111.md) | A10 | ✅ | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [tisDDM](https://github.com/tisDDM), [kfei](https://github.com/kfei) |
 | [iPhone 7 Plus (Qualcomm)](devices/d11.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [Apple TV 4K (1st generation)](devices/j105a.md) | A10X | 🤔 | ❌ | – | ❌ | 🤔 | ❌ | – | 🤔 | – | [Nokiazg](https://github.com/Nokiazg) |
-| [iPad Pro (10.5-inch, Cellular)](devices/j208.md) | A10X | ✅ | 🤔 | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
+| [iPad Pro (10.5-inch, Cellular)](devices/j208.md) | A10X | ✅ | ✅ | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | [nickpstone](https://github.com/nickpstone) |
 | [iPad Pro (10.5-inch, Wi-Fi)](devices/j207.md) | A10X | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [grierj](https://github.com/grierj) |
 | [iPad Pro 2 (12.9-inch, Cellular)](devices/j121.md) | A10X | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Pro 2 (12.9-inch, Wi-Fi)](devices/j120.md) | A10X | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [tompta1](https://github.com/tompta1), [johannSo](https://github.com/johannSo) |
 | [iPhone 8 (GSM)](devices/d201.md) | A11 | ✅ | ❌ | ✅ | 🤔 | 🤔 | ❌ | ❌ | 🤔 | 🤔 | [MakrSas](https://github.com/MakrSas) |
-| [iPhone 8 (Global)](devices/d20.md) | A11 | ✅ | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ✅ | 🤔 | 🤔 | [0xthe13](https://github.com/0xthe13), [TruongNeko](https://github.com/TruongNeko) |
-| [iPhone 8 Plus (GSM)](devices/d211.md) | A11 | ✅ | ❌ | 🤔 | 🤔 | 🤔 | ✅ | ❌ | 🤔 | 🤔 | [ryzensnyper](https://github.com/ryzensnyper), [BLTs-Ice](https://github.com/BLTs-Ice) |
+| [iPhone 8 (Global)](devices/d20.md) | A11 | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | 🤔 | ✅ | [0xthe13](https://github.com/0xthe13), [TruongNeko](https://github.com/TruongNeko) |
+| [iPhone 8 Plus (GSM)](devices/d211.md) | A11 | ✅ | ❌ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | 🤔 | [ryzensnyper](https://github.com/ryzensnyper), [BLTs-Ice](https://github.com/BLTs-Ice) |
 | [iPhone 8 Plus (Global)](devices/d21.md) | A11 | 🤔 | ❌ | ✅ | ✅ | ✅ | 🤔 | ❌ | 🤔 | ✅ | [ryzensnyper](https://github.com/ryzensnyper) |
 | [iPhone X (GSM)](devices/d221.md) | A11 | ✅ | ❌ | ✅ | ✅ | 🤔 | ❌ | ❌ | ✅ | ✅ | [edulmartins](https://github.com/edulmartins) |
 | [iPhone X (Global)](devices/d22.md) | A11 | 🤔 | ❌ | 🤔 | 🤔 | 🤔 | ❌ | ❌ | 🤔 | ✅ | – |
@@ -74,8 +74,8 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPad mini 5 (Cellular)](devices/j211.md) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad mini 5 (Wi-Fi)](devices/j210.md) | A12 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPhone XR](devices/n841.md) | A12 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [henrikklee](https://github.com/henrikklee) |
-| [iPhone XS](devices/d321.md) | A12 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | – |
-| [iPhone XS Max](devices/d331p.md) | A12 | ✅ | ✅ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [17xande](https://github.com/17xande) |
+| [iPhone XS](devices/d321.md) | A12 | ✅ | 🤔 | ✅ | ✅ | 🤔 | ✅ | ❌ | 🤔 | 🤔 | [smbdsbrain](https://github.com/smbdsbrain), [willthehuman](https://github.com/willthehuman) |
+| [iPhone XS Max](devices/d331p.md) | A12 | ✅ | ✅ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [17xande](https://github.com/17xande), [FogboundSloth25](https://github.com/FogboundSloth25) |
 | [iPhone XS Max (China)](devices/d331.md) | A12 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ❌ | 🤔 | 🤔 | – |
 | [iPad (Cellular, 9th generation)](devices/j182.md) | A13 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad (Wi-Fi, 9th generation)](devices/j181.md) | A13 | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
