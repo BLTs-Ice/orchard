@@ -18,13 +18,13 @@ def make(rootfs, output, *, hardware=None):
     recipe = Path(hardware or ROOT) / 'boot/root-image'
     rootfs, output = Path(rootfs).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    build(IMAGE, recipe / 'Containerfile', recipe, arch='arm64')
+    build(IMAGE, recipe / 'Containerfile', recipe)
     command = ['python3', '/recipe/build-inside.py', '/inputs/' + rootfs.name, '/out']
     if native() and os.geteuid() != 0:
         command = ['sudo', '-n', '-E', *command]    # the tree keeps its owners
     # In memory: this is gigabytes, and a Podman machine's disk file never shrinks again.
     run(IMAGE, command, [(recipe, '/recipe', True), (rootfs.parent, '/inputs', True), (output, '/out', False)],
-        root=True, arch='arm64', memory='12g')
+        root=True, memory='12g')
     return output / 'root-image.json'
 
 
