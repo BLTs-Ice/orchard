@@ -93,6 +93,19 @@
       },
       "device": "/usr/sbin/BlueTool",
       "sha256": "5eec00a4a2a710688bc5ee453c1f3c875966374258b3d455f4347a7458cbff90"
+    },
+    "kernelcache-d201ap-18E199": {
+      "ipsw": {
+        "kernelcache": "d201ap",
+        "restore": {
+          "version": "14.5",
+          "build": "18E199",
+          "url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17716/B8F4C604-0526-4A46-83B3-B956078C574D/iPhone_4.7_P3_14.5_18E199_Restore.ipsw",
+          "bytes": 5060151546,
+          "sha256": "117b7a52a65335231cd6ae7ee1fb21ec564be50e29403c47fb2e3e0ba37645b1"
+        }
+      },
+      "sha256": "6154cef9b5d4a92c087c621b1664a37a3a85a0c04529d0c1b7272908fedf2606"
     }
   },
   "outputs": [
@@ -289,6 +302,16 @@
         {
           "step": "agx-g10p-firmware-from-kernelcache@1",
           "input": "kernelcache"
+        }
+      ]
+    },
+    {
+      "destination": "lib/firmware/apple/ave-t8015.bin",
+      "sha256": "966cb3a5f3913eaf38d9b9751dee9a54b3a3e1b3f71e092873bc00ae83f99f0c",
+      "steps": [
+        {
+          "step": "ave2-firmware-from-kernelcache@1",
+          "input": "kernelcache-d201ap-18E199"
         }
       ]
     }
