@@ -28,6 +28,9 @@ recipe = "firmware.json" # Relative to this device.toml; public recipe, not firm
 [support]
 status = "supported"
 tested_by = ["ricktav", "mattonik"]
+# A J81 froze silently under Firefox (orchard#581) until m1n1 forced HID1 bit 15
+# (FORCE_NEX_L3_CLK_ON) on, found by bisection on a J81: no freeze since (thtro, m1n1#35,
+# 2026-12-08). m1n1 sets it on every Typhoon (A8 and A8X).
 
 # States: working, untested, missing, none (features.toml).
 [features]
