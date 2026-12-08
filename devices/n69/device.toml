@@ -15,7 +15,7 @@ chip = 0x8003
 board = 0x02
 
 [boot]
-methods = ["checkm8-pongo"] # orchard run with Orchard's Pongo from macOS, DFU entered with the buttons from iOS and from a running RAM Linux (2026-11-30). From a Linux host the same run failed at the Pongo hand-off: the device did not come back after checkm8, or rebooted to iBoot after "Sending pongo image"
+methods = ["checkm8-pongo"] # orchard run with Orchard's Pongo from macOS, DFU entered with the buttons from iOS and from a running RAM Linux (2026-11-30). From a Linux host the same run failed at the Pongo hand-off: the device did not come back after checkm8, or rebooted to iBoot after "Sending pongo image". Installed Omarchy A from an x86_64 Linux host (Intel xHCI, direct USB-A port, tools 0.3.23) with a manual cable replug at each exploit start (Sean Pedersen, orchard#686, 2026-12-08)
 
 [kernel]
 platform = "apple-16k"
@@ -26,7 +26,7 @@ recipe = "firmware.json" # Pins this board's public IPSW; makes the touchscreen,
 
 [support]
 status = "supported"
-tested_by = ["higorhgon", "RemoPro"] # RemoPro: installed Omarchy A (#435, 2026-12-02)
+tested_by = ["higorhgon", "RemoPro", "SeanPedersen"] # RemoPro: installed Omarchy A (#435, 2026-12-02); SeanPedersen: installed Omarchy A from a Linux host with a replug at each exploit start (orchard#686, 2026-12-08)
 
 # States: working, untested, missing, none (features.toml). "working" was seen on this
 # board (higorhgon; RAM boots of minimal-boot and hardware-check, 2026-11-30); "untested" means a

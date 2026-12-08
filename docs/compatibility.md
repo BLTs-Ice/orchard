@@ -43,10 +43,10 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 6s Plus](devices/n66.md) | A9, Samsung | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [ricktav](https://github.com/ricktav) |
 | [iPhone 6s Plus](devices/n66m.md) | A9, TSMC | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPhone SE](devices/n69u.md) | A9, Samsung | 🤔 | ✅ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [Yojx21](https://github.com/Yojx21), [RemoPro](https://github.com/RemoPro) |
-| [iPhone SE](devices/n69.md) | A9, TSMC | 🤔 | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [higorhgon](https://github.com/higorhgon), [RemoPro](https://github.com/RemoPro) |
+| [iPhone SE](devices/n69.md) | A9, TSMC | 🤔 | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [higorhgon](https://github.com/higorhgon), [RemoPro](https://github.com/RemoPro), [SeanPedersen](https://github.com/SeanPedersen) |
 | [iPad Pro 12.9-inch (Cellular)](devices/j99a.md) | A9X | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
 | [iPad Pro 12.9-inch (Wi-Fi)](devices/j98a.md) | A9X | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
-| [iPad Pro 9.7-inch (Cellular)](devices/j128.md) | A9X | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | [danlovaj](https://github.com/danlovaj) |
+| [iPad Pro 9.7-inch (Cellular)](devices/j128.md) | A9X | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | [danlovaj](https://github.com/danlovaj), [li0nic](https://github.com/li0nic) |
 | [iPad Pro 9.7-inch (Wi-Fi)](devices/j127.md) | A9X | 🤔 | ❌ | 🤔 | ❌ | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 6 (Cellular)](devices/j72b.md) | A10 | 🤔 | 🤔 | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | ✅ | [pawelwos](https://github.com/pawelwos), [kn728570-2](https://github.com/kn728570-2) |
 | [iPad 6 (Wi-Fi)](devices/j71b.md) | A10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [henrikklee](https://github.com/henrikklee), [stuart902](https://github.com/stuart902), [dl-alexandre](https://github.com/dl-alexandre), [tiktop101](https://github.com/tiktop101) |
@@ -58,7 +58,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 7 Plus (Qualcomm)](devices/d11.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [Apple TV 4K (1st generation)](devices/j105a.md) | A10X | 🤔 | ❌ | – | ❌ | 🤔 | ❌ | – | 🤔 | – | [Nokiazg](https://github.com/Nokiazg) |
 | [iPad Pro (10.5-inch, Cellular)](devices/j208.md) | A10X | ✅ | ✅ | ✅ | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | [nickpstone](https://github.com/nickpstone) |
-| [iPad Pro (10.5-inch, Wi-Fi)](devices/j207.md) | A10X | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [grierj](https://github.com/grierj) |
+| [iPad Pro (10.5-inch, Wi-Fi)](devices/j207.md) | A10X | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [grierj](https://github.com/grierj), [neatsorg](https://github.com/neatsorg) |
 | [iPad Pro 2 (12.9-inch, Cellular)](devices/j121.md) | A10X | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad Pro 2 (12.9-inch, Wi-Fi)](devices/j120.md) | A10X | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [tompta1](https://github.com/tompta1), [johannSo](https://github.com/johannSo) |
 | [iPhone 8 (GSM)](devices/d201.md) | A11 | ✅ | ❌ | ✅ | 🤔 | 🤔 | ❌ | ❌ | 🤔 | 🤔 | [MakrSas](https://github.com/MakrSas) |

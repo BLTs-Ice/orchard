@@ -13,6 +13,12 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XS, XS Max and XS Max (China): iBoot now loads the GPU firmware
+  (from iOS 16.6.1, as on the iPhone XR), so the GPU comes up and the
+  desktop can draw on it. Before, their boot recipe left the firmware out
+  and m1n1 kept the GPU off (willthehuman, #689).
+- iPad Pro 9.7-inch (Cellular): Wi-Fi works on an installed system
+  (li0nic, #661).
 - Every device with a GPU desktop: WPE WebKit video, as in Omaweb, no
   longer crashes with heap errors when it reads back a video frame's
   planes. With Mesa 27.0.0.12 (brkosebay).

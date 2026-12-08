@@ -14,7 +14,7 @@ chip = 0x8011
 board = 0x04
 
 [boot]
-methods = ["checkm8-pongo"] # palera1n v3.0.0-beta.4 (--busy-cpu on Linux); installed and booted Omarchy A 0.4.8 (2026-12-03); `orchard launch` starts the installed system from internal storage through m1n1 (OrchardLinux/m1n1#24, Linux up in 16 s; grierj, 2026-12-05)
+methods = ["checkm8-pongo"] # palera1n v3.0.0-beta.4 (--busy-cpu on Linux); installed and booted Omarchy A 0.4.8 (2026-12-03); `orchard launch` starts the installed system from internal storage through m1n1 (OrchardLinux/m1n1#24, Linux up in 16 s; grierj, 2026-12-05); `orchard launch --m1n1` with the nightly m1n1 (35ab73b, no local changes) starts the installed system from internal storage (neatsorg, orchard#570, 2026-12-08)
 
 [kernel]
 platform = "apple-16k"
@@ -25,7 +25,7 @@ recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO, 
 
 [support]
 status = "supported"
-tested_by = ["grierj"] # Omarchy A 0.4.8 installed end-to-end with orchard install (64 GB split), hardware features verified on 7.3.0-rc1-orchard-apple-16k (2026-12-03)
+tested_by = ["grierj", "neatsorg"] # neatsorg: `orchard launch` with the nightly m1n1 (orchard#570, 2026-12-08); Omarchy A 0.4.8 installed end-to-end with orchard install (64 GB split), hardware features verified on 7.3.0-rc1-orchard-apple-16k (2026-12-03)
 
 # States: working, untested, missing, none (features.toml). "working" was seen on
 # a J207 running Omarchy A 0.4.8 (kernel 7.3.0-rc1-orchard-apple-16k, 2026-12-03);
