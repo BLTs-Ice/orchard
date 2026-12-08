@@ -29,7 +29,7 @@ recipe = "firmware.json" # iOS 17.7: BCM4377 Wi-Fi and Bluetooth, the touchscree
 
 [support]
 status = "supported"
-tested_by = ["17xande"] # RAM boots and installed Omarchy A 0.4.8 (2026-12-04 to 2026-12-06)
+tested_by = ["17xande", "FogboundSloth25"] # 17xande: RAM boots and installed Omarchy A 0.4.8 (2026-12-04 to 2026-12-06); FogboundSloth25: touch, buttons, battery and charging, storage and USB on a Global model (orchard#651, 2026-12-07)
 
 # States: working, untested, missing, none (features.toml). "untested" means a driver
 # binds through the shared A12 device tree, as it does on the iPhone XR.

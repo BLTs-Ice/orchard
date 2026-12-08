@@ -25,16 +25,17 @@ recipe = "firmware.json" # Touch, BCM4355 C0 Wi-Fi and Bluetooth, AOP, SmartIO, 
 
 [support]
 status = "supported"
+tested_by = ["nickpstone"] # orchard#639: GPU desktop on installed Omarchy A 0.4.10 with the nightly kernel (2026-12-07)
 
-# States: working, untested, missing, none (features.toml). Nothing here has run on
-# this board with Orchard: "untested" means a driver binds in its device tree
+# States: working, untested, missing, none (features.toml). "untested" means
+# nobody has tried it on this board with Orchard yet: a driver binds in its device tree
 # (tools/catalog/drivers.json), plus the display's boot console. Its device tree
 # is the J120's (t8011-pro2.dtsi), whose features tompta1 saw working on a J120.
 [features]
 display = "working" # desktop and Omactivity shown on the panel (reported on X by @jbuildverse, 2026-12-02: Omarchy A installed and running on the 10.5-inch iPad Pro; Wi-Fi or Cellular not stated, the two share this hardware); refresh 120, 60, 48, 30 or 24 Hz, as on the J207 (linux#173)
 screen_off = "untested" # apple_pmic_bl + omarchy-powerd darkens and restores the panel, as verified on the J207
 backlight = "untested"
-gpu_desktop = "untested" # the A10X GPU desktop works on the J120 and J207 (linux#174, linux#188, mesa#58); not yet run on this board
+gpu_desktop = "working" # labwc draws through Zink on the PowerVR A10X driver, /dev/dri/renderD128, the session's GPU probe passes and 60 of 60 probes in a row pass with no GPU faults (nickpstone, orchard#639, 2026-12-07: nightly-20261207 kernel with linux#188, Mesa 1:27.0.0.7)
 touch = "working" # "It feels snappy, no delay at all using the touchscreen" (reported on X by @jbuildverse, 2026-12-03; Wi-Fi or Cellular not stated)
 buttons = "untested"
 accelerometer = "untested"
