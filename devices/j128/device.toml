@@ -14,7 +14,7 @@ chip = 0x8001
 board = 0x0a
 
 [boot]
-methods = ["checkm8-pongo"] # Booted RAM minimal-boot and hardware-check via palera1n route (2026-11-30).
+methods = ["checkm8-pongo"] # Booted RAM minimal-boot and hardware-check via palera1n route (2026-11-30); Omarchy A 0.4.10 installed on internal storage, and `orchard launch` starts it from there through m1n1, `/` on nvme0n1p3 read-write with no NVMe or PCIe errors (OrchardLinux/m1n1#33; danlovaj, 2026-12-08)
 
 [kernel]
 platform = "apple-16k"
@@ -25,7 +25,7 @@ recipe = "firmware.json" # Pins this board's public IPSW; makes the Wi-Fi, Bluet
 
 [support]
 status = "supported"
-tested_by = ["danlovaj"] # RAM minimal-boot, hardware-check, keys, and s2idle suspend/resume on an iPad Pro 9.7-inch Cellular (A1674) 2026-11-30
+tested_by = ["danlovaj"] # RAM minimal-boot, hardware-check, keys, and s2idle suspend/resume on an iPad Pro 9.7-inch Cellular (A1674) 2026-11-30; installed Omarchy A 0.4.10 and launched it from internal storage 2026-12-08
 
 # States: working, untested, missing, none (features.toml).
 [features]
@@ -39,8 +39,8 @@ accelerometer = "working" # AOP MPU6800 (apple-aop-accel): ~9.70 m/s^2 at rest (
 gyroscope = "working" # AOP MPU6800 (apple-aop-gyro): ~0 rad/s at rest (RAM hardware-check, linux#118 branch, 2026-12-03)
 light_sensor = "working" # Two CT709 on I2C3 (0x29, 0x39): live lux readings ~318 / ~386 (RAM hardware-check, linux#118 branch, 2026-12-03)
 touch_id = "missing"
-storage_read = "working" # NVMe (APPLE SSD AP0032K, fw 57.20.01) on the read-only S8001 ANS host: 1 GiB sequential read in 2.2 s (374 MiB/s direct), 4 parallel readers at 512 MiB/s, 400 random 4 KiB reads, the head and tail of every namespace and partition, repeat reads identical, all devices read-only throughout, no timeouts or I/O errors (RAM hardware-check, linux#136 branch, 2026-12-05)
-storage_write = "missing"
+storage_read = "working" # NVMe (APPLE SSD AP0032K, fw 57.20.01) on the S8001 ANS host (read-only at the time): 1 GiB sequential read in 2.2 s (374 MiB/s direct), 4 parallel readers at 512 MiB/s, 400 random 4 KiB reads, the head and tail of every namespace and partition, repeat reads identical, all devices read-only throughout (hardware-check fence), no timeouts or I/O errors (RAM hardware-check, linux#136 branch, 2026-12-05); m1n1 reads it too, so `orchard launch` boots the installed system (m1n1#33, danlovaj, 2026-12-08)
+storage_write = "working" # Omarchy A 0.4.10 installed to internal NVMe storage (orchard main dcd604c4, linux 071f1cf5b) and runs with `/` on nvme0n1p3 read-write (danlovaj, 2026-12-08)
 wifi = "missing"
 bluetooth_input = "missing"
 bluetooth_audio = "missing"

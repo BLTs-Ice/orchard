@@ -30,7 +30,7 @@ recipe = "firmware.json"
 
 [support]
 status = "supported"
-tested_by = ["abc2cb"] # #375: Omarchy A 0.4.3 installed end to end with orchard install, its split included
+tested_by = ["abc2cb", "ArtCraftElectronics"] # #375: Omarchy A 0.4.3 installed end to end with orchard install, its split included; orchard#626: charging measurements (2026-12-06)
 
 # States: working, untested, missing, none (features.toml).
 [features]
@@ -51,7 +51,7 @@ bluetooth_input = "working" # Bluetooth reported working, the device paired not 
 bluetooth_audio = "untested"
 cellular = "none"
 battery = "working" # Gauge reads 99 % (#375)
-charging = "untested"
+charging = "working" # the battery charges at reduced backlight with the Lightning input limit at 500 mA; net battery current changed by 227 mA between two backlight levels (ArtCraftElectronics, orchard#626, 2026-12-06)
 charging_control = "untested"
 suspend = "untested"
 resume = "untested"

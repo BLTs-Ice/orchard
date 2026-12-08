@@ -25,25 +25,25 @@ recipe = "firmware.json" # Public recipe, not firmware bytes: the touch firmware
 
 [support]
 status = "supported"
-tested_by = ["0xthe13", "TruongNeko"] # orchard#384: installed Orchard (2026-12-01); orchard#494 (2026-12-02)
+tested_by = ["0xthe13", "TruongNeko"] # orchard#384: installed Orchard (2026-12-01); orchard#494 (2026-12-02); orchard#625: nightly-20261206 (2026-12-06)
 
 # States: working, untested, missing, none (features.toml). "untested" means a driver
 # binds in its device tree (tools/catalog/drivers.json), plus the display's boot console.
 [features]
 display = "working" # Installed system shown (0xthe13, orchard#384, 2026-12-01)
-screen_off = "untested" # Backlight off through apple_dwi_bl
+screen_off = "working" # screen off and on works (0xthe13, orchard#625, 2026-12-06); Backlight off through apple_dwi_bl
 backlight = "working" # Display and backlight work (TruongNeko, #494, 2026-12-02)
-gpu_desktop = "missing" # The GPU firmware (from the recipe) boots and compute jobs run with the T8015 GPU driver (linux#119), seen on the D21; not run on this board yet. Drawing jobs (geometry and fragment) run too (linux#267), seen on the D21. The desktop still needs the Mesa driver for the A11.
-touch = "untested" # apple_z2 on the D21 backend, on the D201's iPhone 8 report path since linux#211 (same controller and ADT touch node as the D201, where it works; protocol from 0xthe13's working D20 driver, orchard#384); the firmware of the unit's ADT personality (C1F5D,3 or C1F5D,4, both from D20.mtprops in the recipe; C1F5D,3 when the personality has no file), calibration from the ADT. Before linux#211: no touch with Orchard's stack (0xthe13, orchard#384, 2026-12-01; TruongNeko, #494, 2026-12-02); it worked with 0xthe13's own driver
-buttons = "untested" # macsmc-input (t8015 SMC): side button, volume, ring switch; the Home button is untraced
-accelerometer = "untested" # AOP with its firmware from the recipe, as on the D21 (same aopfw-iphone10aop image)
+gpu_desktop = "missing" # The GPU firmware (from the recipe) boots and compute jobs run with the T8015 GPU driver (linux#119), seen on the D21; not run on this board yet. Drawing jobs (geometry and fragment) run too (linux#267), seen on the D21. Mesa 27.0.0.11 drives the A11 GPU (OrchardLinux/mesa#83): OpenGL ES 3.2 and Vulkan passed basic tests on the D21; the desktop does not draw through it yet.
+touch = "working" # works on nightly-20261206 (0xthe13, orchard#625, 2026-12-06); works on a C1F5D,4 unit after updating to the newest nightly (Blob, Discord, 2026-12-08); apple_z2 on the D21 backend, on the D201's iPhone 8 report path since linux#211 (same controller and ADT touch node as the D201, where it works; protocol from 0xthe13's working D20 driver, orchard#384); the firmware of the unit's ADT personality (C1F5D,3 or C1F5D,4, both from D20.mtprops in the recipe; C1F5D,3 when the personality has no file), calibration from the ADT. Before linux#211: no touch with Orchard's stack (0xthe13, orchard#384, 2026-12-01; TruongNeko, #494, 2026-12-02; Blob, C1F5D,4, Discord, 2026-12-08: the controller took its firmware and calibration and returned a valid surface descriptor, then apple_z2 failed with -71 waiting for the D11 path's 0x50 status report, on an install whose kernel predates linux#211); it worked with 0xthe13's own driver
+buttons = "working" # volume buttons work (0xthe13, orchard#625, 2026-12-06); macsmc-input (t8015 SMC): side button, volume, ring switch; the Home button is untraced
+accelerometer = "working" # the desktop rotates with the phone (0xthe13, orchard#625, 2026-12-06); AOP with its firmware from the recipe, as on the D21 (same aopfw-iphone10aop image)
 gyroscope = "untested" # As the accelerometer
 light_sensor = "missing"
 touch_id = "missing"
 storage_read = "untested"
 storage_write = "working" # Installed Orchard, over the installer's raw USB channel (0xthe13, orchard#384, 2026-12-01)
-wifi = "untested" # Shared A11 Wi-Fi port (t8015-common.dtsi), as on the D21 where it works; board-type apple,apolloe from the ADT's uart4/wlan module-instance, in t8015-d20.dts and set by m1n1 from the ADT. 0xthe13 got Wi-Fi up with his own driver, on the same port, power and pins (SMC GPIO 14, PERST# 167, wake 40; orchard#384, 2026-12-01); not run with Orchard's stack yet
-bluetooth_input = "untested" # BCM4357B1 on UART1, node shared in t8015-common.dtsi as on the D21; Patchram Apollo-E from BlueTool, Murata by default
+wifi = "working" # works with Orchard's stack on nightly-20261206 (0xthe13, orchard#625, 2026-12-06); Shared A11 Wi-Fi port (t8015-common.dtsi), as on the D21 where it works; board-type apple,apolloe from the ADT's uart4/wlan module-instance, in t8015-d20.dts and set by m1n1 from the ADT. 0xthe13 got Wi-Fi up with his own driver, on the same port, power and pins (SMC GPIO 14, PERST# 167, wake 40; orchard#384, 2026-12-01); not run with Orchard's stack yet
+bluetooth_input = "missing" # does not work on nightly-20261206 (0xthe13, orchard#625, 2026-12-06); BCM4357B1 on UART1, node shared in t8015-common.dtsi as on the D21; Patchram Apollo-E from BlueTool, Murata by default
 bluetooth_audio = "missing"
 cellular = "missing"
 battery = "working" # Works (TruongNeko, #494, 2026-12-02)
@@ -54,7 +54,7 @@ resume = "untested"
 usb_serial = "untested"
 usb_network = "untested"
 usb_host = "missing"
-audio_output = "missing"
+audio_output = "missing" # the speakers do not work on nightly-20261206 (0xthe13, orchard#625, 2026-12-06)
 audio_input = "missing"
 camera = "missing" # Doesn't work (TruongNeko, #494, 2026-12-02)
 video_decode_hevc = "missing"

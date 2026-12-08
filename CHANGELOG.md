@@ -13,6 +13,107 @@ is missing or empty.
 
 ### Devices
 
+- Every device with a GPU desktop: WPE WebKit video, as in Omaweb, no
+  longer crashes with heap errors when it reads back a video frame's
+  planes. With Mesa 27.0.0.12 (brkosebay).
+- iPhone 8, 8 Plus and X (A11): Mesa 27.0.0.11 has the first driver for
+  their GPU, OpenGL ES 3.2 and Vulkan through the kernel's A11 GPU driver.
+  On an iPhone 8 Plus, OpenGL ES 3.2 and Vulkan pass basic tests
+  (ryzensnyper); the desktop does not draw through the GPU yet.
+- 32-bit iPads and iPhones (A5, A6): the USB connection no longer wedges
+  when one of the device's USB functions pauses between reads. During
+  `orchard install --disk` on an iPad mini 1, every data channel stopped
+  at once and the install hung (#599); the 64-bit boards have had this fix
+  since November.
+- Devices whose screen runs on the boot framebuffer (simpledrm), such as
+  the iPad Pro 2: the desktop draws in step with the screen's refresh at
+  30, 60 and 120 Hz, and the kernel keeps each window buffer's mapping
+  between frames instead of mapping and unmapping it for every frame
+  (grierj, tested on the iPad Pro 10.5-inch).
+- The same devices, on 64-bit chips: frames are copied to the screen with
+  fast streaming writes. On 10-bit panels such as the iPad Pro 2's, a
+  desktop that already draws in 10-bit colour is copied as it is instead
+  of being converted on every frame. With the 10-bit desktop of the new
+  wlroots and labwc packages and Mesa 27.0.0.10, the screen copy took six
+  times less CPU on an iPad Pro 10.5-inch and 1080p video played at 30
+  instead of about 21 frames a second (grierj).
+- iPhone 7 and 7 Plus, iPad 6 and 7 (A10): the display's second layer is
+  offered as an overlay plane, so a video player or compositor can show a
+  colour or NV12 video layer, scaled and placed anywhere on the screen,
+  without the GPU drawing it (paulscalise1, tested on the iPhone 7).
+- Devices with the hardware video decoder (A9, A9X, A10, A10X): the decoder
+  sets up its memory tables only for what it maps and can map 4 GiB instead
+  of 2 GiB. Sustained 1080p video at 30 and 60 frames a second played on an
+  iPad Pro 10.5-inch (grierj).
+- iPad 6 and 7, iPhone 7 and 7 Plus and iPad Pro 2 (A10, A10X): the kernel
+  learns that GPU work is done from the GPU firmware's message instead of
+  checking for it many thousands of times a second, saving CPU time and
+  power while the GPU works (grierj, tested on the iPad Pro 10.5-inch).
+- Every 64-bit device: less power at idle and in light use. The kernel's
+  timer ticks 250 instead of 1000 times a second on the A9 and later, the
+  CPU clock changes at most every 4 ms instead of on every short burst, the
+  GPU starts at its lowest clock where the kernel scales it, and the Lightning
+  charger driver looks at the port every 2 s instead of every 0.5 s while
+  nothing changes (grierj).
+- iPad 2, iPad mini (1st generation), iPad 3 and 4 and iPhone 5 (A5, A5X,
+  A6): more drawing runs on the GPU instead of the CPU: drawing into
+  textures (depth textures, mipmapped textures and mipmap generation), very
+  long triangle lists and lines. Shaders with many texture lookups, such as
+  glmark2's blur and refract, take the fast half-precision path, closer to
+  iOS's code. With Mesa 27.0.0.10 (brkosebay).
+- The A7, A8 and A9 devices, on the GPU desktop: partial clears and 4x
+  antialiasing for more colour formats, and antialiased WebGL canvases in
+  WPE WebKit browsers such as Omaweb show their content instead of staying
+  blank. Logic operations draw on the GPU, and shaders that write to memory
+  keep every write instead of losing those of hidden pixels. On the A9,
+  alpha to coverage and alpha to one draw on the GPU
+  (`PVR_G5P_ALPHA_COVERAGE=0` turns them off). With Mesa 27.0.0.10
+  (brkosebay).
+- Every device on the GPU desktop (A7 to A10X): each chip gets its own GPU
+  memory-saving defaults, the A10 and A10X included. With Mesa 27.0.0.10
+  (brkosebay).
+- iPhone 6 and 6 Plus, iPod touch 6, iPad mini 4 and iPad Air 2 (A8,
+  A8X): glmark2's shadow and terrain scenes draw on the GPU instead of
+  being refused. With Mesa 27.0.0.10 (thtro).
+- iPad 6 and 7, iPhone 7 and 7 Plus and iPad Pro 2 (A10, A10X): the GPU
+  can draw into and read 10-bit colour images, so 10-bit panels such as the
+  iPad Pro 2's show the desktop without converting each frame. With Mesa
+  27.0.0.10 (grierj).
+- iPhone 7 and iPhone 7 Plus: Bluetooth uses the phone's own address
+  instead of Broadcom's default one, which every iPhone 7 shared, and runs
+  at 3 Mbaud instead of 1.5, so its firmware loads faster (0.86 s instead
+  of 1.28 s on an iPhone 7). m1n1 now takes the address from the Bluetooth
+  node of Apple's device tree, where these phones keep it (paulscalise1).
+- iPhone 7 and iPhone 7 Plus: a wake alarm wakes the phone from sleep. It
+  used to stay asleep until a button was pressed (paulscalise1).
+- iPhone X, XS and XS Max: a tap on the screen wakes the phone from sleep
+  and lights the screen, as on iOS (17xande).
+- iPhone 6 and 6 Plus: the rear camera can focus. The kernel now powers
+  the lens motor, so autofocus moves the lens (tcballard).
+- Every A7 to A12 device and the 32-bit devices: m1n1 no longer risks
+  hanging when the host resets the USB port while a transfer is open; each
+  wait of the reset now gives up after 1 ms (Etienne-T).
+- iPad Pro 9.7-inch and 12.9-inch (first generation, A9X): Omarchy A can
+  be installed. The kernel kept their internal storage read-only from its
+  bring-up, so the installer stopped with "Writing the partition table
+  failed: Operation not permitted" after iPadOS had made room
+  (orchard#661). The storage now runs with the same settings as on the
+  A9, where installs work.
+- iPad Air 2 (A8X): geometry-heavy scenes, such as glmark2's refract and
+  terrain, hang the GPU once and then run, instead of hanging on every run.
+  After the first hang the kernel gives new GPU work more parameter memory
+  (thtro, orchard#581).
+- iPhone 7 and iPhone 7 Plus: the touchscreen works when the system takes
+  longer than 30 seconds to mount its root file system. The kernel had
+  switched the unused touch supply off by then, and the controller then
+  failed to start, so the screen showed the desktop but ignored touches.
+  The driver now switches the controller fully off and powers it up in the
+  order and with the waits iOS's device tree gives (funcoleto,
+  omarchy-a#317).
+- A7, A8 and A9 devices: camera apps show the picture upright instead of a
+  quarter turn off, as seen on the iPhone 6s Plus and the iPad Air. The
+  kernel now reports each camera's mounting rotation on every chip, not only
+  on the A10.
 - iPad 8 and iPhone XR: the GPU desktop is smoother. The kernel now tells
   the GPU firmware when work is coming, as iOS does, so the GPU stays
   powered while it has work instead of waiting up to 16 ms to power back
@@ -52,6 +153,12 @@ is missing or empty.
   stays usable instead of refusing new work. On A7 to A9, depth and stencil
   memory a frame never loads is no longer allocated up front. Comes with the
   next Mesa update.
+- iPhone 6 and 6 Plus, iPad mini 4, iPad Air 2 and iPod touch 6 (A8,
+  A8X): apps draw into sRGB colour targets on the GPU, and sRGB textures
+  show the right colours and transparency instead of over-bright colour and
+  too-faint alpha. On A7 to A9, Vulkan apps whose shaders give global
+  variables a starting value (Rust and WGSL apps such as OpenCode Rune) no
+  longer abort at start. Comes with the next Mesa update (thtro).
 - iPhone XS, XS Max and XS Max (China): the screen follows the phone's
   orientation. The always-on processor now runs its firmware from the
   IPSW and serves the accelerometer, gyroscope, compass, barometer and
@@ -317,6 +424,28 @@ is missing or empty.
   notch is (its two ends and its depth), worked out from Apple's screen
   mask, so a desktop can keep content beside it and out of it when the
   phone is turned.
+
+### Install & launch
+
+- The systems the Orchard app offers come from orchard's list of
+  distributions (`distributions.toml`), published with every build: a new
+  system or channel reaches every app without a new app.
+- A distribution's release can be only its system: its manifest needs no
+  platforms, install tools, Pongo, m1n1 or Cascadia loaders any more, and
+  names its root's architecture instead (`architecture = "armv7"` for a
+  32-bit root). `orchard.manifests` accepts it and `orchard.image.publish`
+  publishes it; the installer takes the rest from the orchard build the
+  user chooses. Releases that still name their platforms are checked as
+  before.
+- A9X iPad Pros start an installed system from internal storage:
+  `orchard launch` no longer stops with "this loader has no storage
+  support for the device", as m1n1 now reads their storage. On an iPad Pro
+  9.7-inch, Omarchy A installed on internal storage starts from there
+  (danlovaj, m1n1#33).
+- A freshly installed system no longer starts with a failed unit:
+  `orchard-ready.path`, which tells the installer the system is ready on
+  its first start, ended `failed` (trigger-limit-hit) in
+  `systemctl --failed` (orchard#486).
 
 ### Simulator
 
@@ -688,7 +817,7 @@ is missing or empty.
   start addresses), instead of refusing. Untested: no boot path into these
   iPads exists yet.
 
-### Install
+### Install & launch
 
 - A system whose release names a ready file (Omarchy A: its PIN screen is
   on) says so on its USB serial console on its first start, so the
@@ -703,7 +832,7 @@ is missing or empty.
   battery, charging, USB serial and USB network work. Tested by
   jeroentrappers.
 
-### Install
+### Install & launch
 
 - The install system can install into a disk file on the computer
   (`orchard install --disk`): it attaches the file over the USB cable as its
@@ -716,7 +845,7 @@ is missing or empty.
 
 ## [0.3.14] - 2026-11-30
 
-### Install
+### Install & launch
 
 - Installs finish again: since 0.3.13 every install stopped at its
   finishing step ("it stopped without finishing"), on every device and

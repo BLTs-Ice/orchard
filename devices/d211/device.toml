@@ -25,34 +25,34 @@ recipe = "firmware.json" # Public recipe, not firmware bytes: the touch firmware
 
 [support]
 status = "supported"
-tested_by = ["ryzensnyper", "BLTs-Ice"] # Dugs (his commits, m1n1#14, carry that name): installed Omarchy A, shown in Discord (2026-12-02); BLTs-Ice: speakers and microphones (orchard#595, 2026-12-05)
+tested_by = ["ryzensnyper", "BLTs-Ice"] # Dugs (his commits, m1n1#14, carry that name): installed Omarchy A, shown in Discord (2026-12-02); BLTs-Ice: speakers and microphones (orchard#595, 2026-12-05); installed Omarchy A 0.4.10 next to iOS, display, touch, Wi-Fi, USB network, suspend and resume, charging (orchard#576, 2026-12-05)
 
 # States: working, untested, missing, none (features.toml). "untested" means a driver
 # binds in its device tree (tools/catalog/drivers.json), plus the display's boot console.
 [features]
-display = "untested"
+display = "working" # installed Omarchy A 0.4.10 shown (BLTs-Ice, orchard#576, 2026-12-05)
 screen_off = "untested" # Backlight off through apple_dwi_bl
 backlight = "untested"
-gpu_desktop = "missing" # The GPU firmware (from the recipe) boots and compute jobs run with the T8015 GPU driver (linux#119), seen on the D21; not run on this board yet. Drawing jobs (geometry and fragment) run too (linux#267), seen on the D21. The desktop still needs the Mesa driver for the A11.
-touch = "untested" # The D21 touchscreen: its ADT touch node equals the D21's (C1F5E,3, same pins, power, clock); C1F5E,3 and C1F5E,4 firmware from D21.mtprops, the one multitouch file in its IPSW; the unit's ADT personality picks one, C1F5E,4 when it has no file
+gpu_desktop = "missing" # The GPU firmware (from the recipe) boots and compute jobs run with the T8015 GPU driver (linux#119), seen on the D21; not run on this board yet. Drawing jobs (geometry and fragment) run too (linux#267), seen on the D21. Mesa 27.0.0.11 drives the A11 GPU (OrchardLinux/mesa#83): OpenGL ES 3.2 and Vulkan passed basic tests on the D21; the desktop does not draw through it yet.
+touch = "working" # light taps need apple_z2.d21_pres_min=0: at the default 64 (and at 24) only firm presses register, at 0 every tap does with no stray touches seen, screen protector fitted (BLTs-Ice, orchard#576, 2026-12-05); The D21 touchscreen: its ADT touch node equals the D21's (C1F5E,3, same pins, power, clock); C1F5E,3 and C1F5E,4 firmware from D21.mtprops, the one multitouch file in its IPSW; the unit's ADT personality picks one, C1F5E,4 when it has no file
 buttons = "untested" # macsmc-input (t8015 SMC): side button, volume, ring switch; the Home button is untraced
 accelerometer = "untested" # AOP with its firmware from the recipe, as on the D21 (same board)
 gyroscope = "untested" # As the accelerometer
 light_sensor = "missing"
 touch_id = "missing"
-storage_read = "untested"
+storage_read = "working" # installed system runs from storage (BLTs-Ice, orchard#576, 2026-12-05)
 storage_write = "working" # Omarchy A installed in 58.4 s, graphical installer end screen over its raw USB channel; reported in Discord by Dugs (ryzensnyper), 2026-12-02
-wifi = "untested" # Shared A11 Wi-Fi port (t8015-common.dtsi); board-type apple,pegasusk from the ADT's uart4/wlan module-instance, in t8015-d211.dts and set by m1n1 from the ADT (until linux#55 and m1n1#16 it was unset and brcmfmac asked for the missing brcmfmac4357-pcie.bin)
+wifi = "working" # wld0 joined a WPA2 network (BLTs-Ice, orchard#576, 2026-12-05); Shared A11 Wi-Fi port (t8015-common.dtsi); board-type apple,pegasusk from the ADT's uart4/wlan module-instance, in t8015-d211.dts and set by m1n1 from the ADT (until linux#55 and m1n1#16 it was unset and brcmfmac asked for the missing brcmfmac4357-pcie.bin)
 bluetooth_input = "untested" # Same board and node as the D21 (t8015-8plus.dtsi), whose Bluetooth works
 bluetooth_audio = "untested"
 cellular = "missing"
 battery = "untested"
-charging = "missing"
+charging = "working" # charges from a computer's USB port: macsmc-battery Charging at about +310 mA, 81% to 85% across one suspend; wall charger not tried (BLTs-Ice, orchard#576, 2026-12-05)
 charging_control = "missing"
-suspend = "untested"
-resume = "untested"
+suspend = "working" # suspends and wakes with the side button (BLTs-Ice, orchard#576, 2026-12-05)
+resume = "working" # woke with the side button (BLTs-Ice, orchard#576, 2026-12-05)
 usb_serial = "untested"
-usb_network = "untested"
+usb_network = "working" # USB network and SSH (BLTs-Ice, orchard#576, 2026-12-05)
 usb_host = "missing"
 audio_output = "working" # both speakers: left the bottom loudspeaker (the AOP's amplifier), right the earpiece (CS35L26), through the CS42L75 codec with its CLP firmware from the IPSW; UCM Orchard/iphone-8plus (2026-12-05)
 audio_input = "working" # the three microphones through the CS42L75 codec: bottom, rear, front; very quiet, the codec's fixed level (2026-12-05)
