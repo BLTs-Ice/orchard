@@ -13,6 +13,10 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 8, 8 Plus and X (A11): Mesa 27.0.0.11 has the first driver for
+  their GPU, OpenGL ES 3.2 and Vulkan through the kernel's A11 GPU driver.
+  On an iPhone 8 Plus, OpenGL ES 3.2 and Vulkan pass basic tests
+  (ryzensnyper); the desktop does not draw through the GPU yet.
 - 32-bit iPads and iPhones (A5, A6): the USB connection no longer wedges
   when one of the device's USB functions pauses between reads. During
   `orchard install --disk` on an iPad mini 1, every data channel stopped
