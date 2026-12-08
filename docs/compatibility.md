@@ -44,6 +44,10 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 | [iPhone 6s Plus](devices/n66m.md) | A9, TSMC | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPhone SE](devices/n69u.md) | A9, Samsung | 🤔 | ✅ | ✅ | ✅ | 🤔 | ✅ | ✅ | ✅ | ✅ | [Yojx21](https://github.com/Yojx21), [RemoPro](https://github.com/RemoPro) |
 | [iPhone SE](devices/n69.md) | A9, TSMC | 🤔 | 🤔 | ✅ | ✅ | 🤔 | 🤔 | ✅ | 🤔 | ✅ | [higorhgon](https://github.com/higorhgon), [RemoPro](https://github.com/RemoPro) |
+| [iPad Pro 12.9-inch (Cellular)](devices/j99a.md) | A9X | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPad Pro 12.9-inch (Wi-Fi)](devices/j98a.md) | A9X | 🤔 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🤔 | ❌ | – |
+| [iPad Pro 9.7-inch (Cellular)](devices/j128.md) | A9X | 🤔 | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | [danlovaj](https://github.com/danlovaj) |
+| [iPad Pro 9.7-inch (Wi-Fi)](devices/j127.md) | A9X | 🤔 | ❌ | 🤔 | ❌ | ❌ | 🤔 | 🤔 | 🤔 | 🤔 | – |
 | [iPad 6 (Cellular)](devices/j72b.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | [pawelwos](https://github.com/pawelwos) |
 | [iPad 6 (Wi-Fi)](devices/j71b.md) | A10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [henrikklee](https://github.com/henrikklee), [stuart902](https://github.com/stuart902), [dl-alexandre](https://github.com/dl-alexandre), [tiktop101](https://github.com/tiktop101) |
 | [iPad 7 (Cellular)](devices/j172.md) | A10 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | 🤔 | – |
@@ -82,7 +86,7 @@ Every device Orchard installs on. ✅ works · ❌ doesn't work yet · – no su
 
 Not working on any device yet: Touch ID.
 
-Orchard also builds for [iPad 3 (GSM)](devices/j2a.md), [iPad 3 (Wi-Fi)](devices/j1.md), [iPad 4 (GSM)](devices/p102.md), [iPad 4 (Global)](devices/p103.md), [iPad 4 (Wi-Fi)](devices/p101.md), [iPad Pro 12.9-inch (Cellular)](devices/j99a.md), [iPad Pro 12.9-inch (Wi-Fi)](devices/j98a.md), [iPad Pro 9.7-inch (Cellular)](devices/j128.md), [iPad Pro 9.7-inch (Wi-Fi)](devices/j127.md), [iPhone 5 (Global)](devices/n42.md); they do not install yet. Every device links to its page: each feature with its notes and drivers, and how it boots.
+Orchard also builds for [iPad 3 (GSM)](devices/j2a.md), [iPad 3 (Wi-Fi)](devices/j1.md), [iPad 4 (GSM)](devices/p102.md), [iPad 4 (Global)](devices/p103.md), [iPad 4 (Wi-Fi)](devices/p101.md), [iPhone 5 (Global)](devices/n42.md); they do not install yet. Every device links to its page: each feature with its notes and drivers, and how it boots.
 
 Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names the device before it asks to continue: S8000 or Samsung in the name means Samsung, otherwise TSMC.
 
@@ -158,10 +162,10 @@ Which A9 do I have? iOS doesn't show it. In DFU mode, `orchard install` names th
 | A9, TSMC | iPhone 6s+ (S8003) | `n66m` | iPhone8,2 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
 | A9, TSMC | iPhone SE (S8003) | `n69` | iPhone8,4 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
 | A9, TSMC | iPhone 6s (S8003) | `n71m` | iPhone8,1 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
-| A9X | iPad Pro 9.7-inch (Wi-Fi) | `j127` | iPad6,3 | supported | – | checkm8-pongo | yes | yes | 20H392 |
-| A9X | iPad Pro 9.7-inch (Cellular) | `j128` | iPad6,4 | supported | – | checkm8-pongo | yes | yes | 20H392 |
-| A9X | iPad Pro 12.9-inch (Wi-Fi) | `j98a` | iPad6,7 | supported | – | checkm8-pongo | yes | yes | 20H392 |
-| A9X | iPad Pro 12.9-inch (Cellular) | `j99a` | iPad6,8 | supported | – | checkm8-pongo | yes | yes | 20H392 |
+| A9X | iPad Pro 9.7-inch (Wi-Fi) | `j127` | iPad6,3 | supported | yes | checkm8-pongo | yes | yes | 20H392 |
+| A9X | iPad Pro 9.7-inch (Cellular) | `j128` | iPad6,4 | supported | yes | checkm8-pongo | yes | yes | 20H392 |
+| A9X | iPad Pro 12.9-inch (Wi-Fi) | `j98a` | iPad6,7 | supported | yes | checkm8-pongo | yes | yes | 20H392 |
+| A9X | iPad Pro 12.9-inch (Cellular) | `j99a` | iPad6,8 | supported | yes | checkm8-pongo | yes | yes | 20H392 |
 | A10 | iPhone 7 (Qualcomm) | `d10` | iPhone9,1 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
 | A10 | iPhone 7 (Intel) | `d101` | iPhone9,3 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
 | A10 | iPhone 7 Plus (Qualcomm) | `d11` | iPhone9,2 | supported | yes | checkm8-pongo | yes | yes | 19H422 |
