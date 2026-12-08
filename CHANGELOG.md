@@ -13,6 +13,13 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 8 Plus (D211, D21): the rear, telephoto and front cameras work,
+  with Apple's tuning for each sensor, and video is recorded through the
+  phone's own H.264/HEVC encoder: 1080p at 30 and 60 frames a second and
+  4K at 30 without a lost frame, where encoding in software loses frames
+  and overheats the phone. The installer takes the cameras' and the
+  encoder's firmware from Apple's restore images. Tested on a D211
+  (BLTs-Ice).
 - iPad Air 2: the whole tablet no longer freezes silently while Firefox
   runs. m1n1 keeps the CPU's NEON/FP clock forced on, which stopped the
   freeze on a J81; the A8 devices (iPhone 6 and 6 Plus, iPod touch 6,
