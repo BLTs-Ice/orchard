@@ -20,6 +20,13 @@ is missing or empty.
   and overheats the phone. The installer takes the cameras' and the
   encoder's firmware from Apple's restore images. Tested on a D211
   (BLTs-Ice).
+- iPhone 8 and iPhone X (D20, D201, D22, D221): the installer also takes
+  the A11 video encoder's firmware, the same image as on the iPhone 8
+  Plus, so H.264 and HEVC video can be encoded in hardware there too
+  (BLTs-Ice).
+- iPhone 7 and 7 Plus, iPad 6 and 7 (A10): HEVC encoding above 4K at 30
+  frames a second switches to the faster mode decision iOS uses at those
+  rates, as on the A11 (BLTs-Ice).
 - iPad Air 2: the whole tablet no longer freezes silently while Firefox
   runs. m1n1 keeps the CPU's NEON/FP clock forced on, which stopped the
   freeze on a J81; the A8 devices (iPhone 6 and 6 Plus, iPod touch 6,
