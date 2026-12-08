@@ -35,7 +35,7 @@ status = "supported"
 
 # States: working, untested, missing, none (features.toml).
 [features]
-display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04)
+display = "working" # A10 display pipe (adbe) in place of simpledrm: page flips at vblank, gamma and colour matrix over the factory calibration (linux#160; paulscalise1, RAM boot, 2026-12-04); layer 1 as an overlay plane: ARGB 400x300 at 100,200, NV12 320x240 scaled to 640x480 and ARGB cropped and scaled shown as asked, the primary unchanged after, 120 page flips at 16.67 ms each (linux#286; paulscalise1, RAM boot)
 screen_off = "working" # Blanking puts the LCD to sleep with its backlight off; unblanking restores the same brightness (linux#160; RAM boot, 2026-12-04)
 backlight = "untested"
 gpu_desktop = "untested"

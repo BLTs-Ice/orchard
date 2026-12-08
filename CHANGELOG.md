@@ -13,6 +13,60 @@ is missing or empty.
 
 ### Devices
 
+- Devices whose screen runs on the boot framebuffer (simpledrm), such as
+  the iPad Pro 2: the desktop draws in step with the screen's refresh at
+  30, 60 and 120 Hz, and the kernel keeps each window buffer's mapping
+  between frames instead of mapping and unmapping it for every frame
+  (grierj, tested on the iPad Pro 10.5-inch).
+- The same devices, on 64-bit chips: frames are copied to the screen with
+  fast streaming writes. On 10-bit panels such as the iPad Pro 2's, a
+  desktop that already draws in 10-bit colour is copied as it is instead
+  of being converted on every frame. With the 10-bit desktop of the new
+  wlroots and labwc packages and Mesa 27.0.0.10, the screen copy took six
+  times less CPU on an iPad Pro 10.5-inch and 1080p video played at 30
+  instead of about 21 frames a second (grierj).
+- iPhone 7 and 7 Plus, iPad 6 and 7 (A10): the display's second layer is
+  offered as an overlay plane, so a video player or compositor can show a
+  colour or NV12 video layer, scaled and placed anywhere on the screen,
+  without the GPU drawing it (paulscalise1, tested on the iPhone 7).
+- Devices with the hardware video decoder (A9, A9X, A10, A10X): the decoder
+  sets up its memory tables only for what it maps and can map 4 GiB instead
+  of 2 GiB. Sustained 1080p video at 30 and 60 frames a second played on an
+  iPad Pro 10.5-inch (grierj).
+- iPad 6 and 7, iPhone 7 and 7 Plus and iPad Pro 2 (A10, A10X): the kernel
+  learns that GPU work is done from the GPU firmware's message instead of
+  checking for it many thousands of times a second, saving CPU time and
+  power while the GPU works (grierj, tested on the iPad Pro 10.5-inch).
+- Every 64-bit device: less power at idle and in light use. The kernel's
+  timer ticks 250 instead of 1000 times a second on the A9 and later, the
+  CPU clock changes at most every 4 ms instead of on every short burst, the
+  GPU starts at its lowest clock where the kernel scales it, and the Lightning
+  charger driver looks at the port every 2 s instead of every 0.5 s while
+  nothing changes (grierj).
+- iPad 2, iPad mini (1st generation), iPad 3 and 4 and iPhone 5 (A5, A5X,
+  A6): more drawing runs on the GPU instead of the CPU: drawing into
+  textures (depth textures, mipmapped textures and mipmap generation), very
+  long triangle lists and lines. Shaders with many texture lookups, such as
+  glmark2's blur and refract, take the fast half-precision path, closer to
+  iOS's code. With Mesa 27.0.0.10 (brkosebay).
+- The A7, A8 and A9 devices, on the GPU desktop: partial clears and 4x
+  antialiasing for more colour formats, and antialiased WebGL canvases in
+  WPE WebKit browsers such as Omaweb show their content instead of staying
+  blank. Logic operations draw on the GPU, and shaders that write to memory
+  keep every write instead of losing those of hidden pixels. On the A9,
+  alpha to coverage and alpha to one draw on the GPU
+  (`PVR_G5P_ALPHA_COVERAGE=0` turns them off). With Mesa 27.0.0.10
+  (brkosebay).
+- Every device on the GPU desktop (A7 to A10X): each chip gets its own GPU
+  memory-saving defaults, the A10 and A10X included. With Mesa 27.0.0.10
+  (brkosebay).
+- iPhone 6 and 6 Plus, iPod touch 6, iPad mini 4 and iPad Air 2 (A8,
+  A8X): glmark2's shadow and terrain scenes draw on the GPU instead of
+  being refused. With Mesa 27.0.0.10 (thtro).
+- iPad 6 and 7, iPhone 7 and 7 Plus and iPad Pro 2 (A10, A10X): the GPU
+  can draw into and read 10-bit colour images, so 10-bit panels such as the
+  iPad Pro 2's show the desktop without converting each frame. With Mesa
+  27.0.0.10 (grierj).
 - iPhone 7 and iPhone 7 Plus: Bluetooth uses the phone's own address
   instead of Broadcom's default one, which every iPhone 7 shared, and runs
   at 3 Mbaud instead of 1.5, so its firmware loads faster (0.86 s instead
