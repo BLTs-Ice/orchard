@@ -56,5 +56,5 @@ usb_network = "working" # usb0 (172.16.42.1/30) up in RAM hardware-check (2026-1
 usb_host = "missing"
 audio_output = "working" # CS35L19 loudspeaker ("iPhone Speaker" ALSA card 0, pcmC0D0p): 880 Hz sine playback at 48 kHz 2ch S16_LE (RAM hardware-check, Yojx21, 2026-12-07)
 audio_input = "working" # CS42L67 built-in microphone ("iPhone Microphone" ALSA card 1, pcmC1D0c): recorded loudspeaker 880 Hz tone at 48.48x (33.7 dB) over ambient (0.010182 -> 0.493610) at 48 kHz 2ch S16_LE (RAM hardware-check, Yojx21, 2026-12-07)
-camera = "working" # t8010_isp with isp-s5l8960x.bin (default tuning): Rear (/dev/video0) and Front (/dev/video1) each streamed 10/10 1280x720 NV12 frames (1382400 B; Rear Y mean 93.7 at 6.4 fps, Front Y mean 111.9 at 11.8 fps) with zero ISP/DART faults (RAM hardware-check, Yojx21, 2026-12-07)
+camera = "working" # t8010_isp with isp-s5l8960x.bin (default tuning): Rear (/dev/video0) and Front (/dev/video1) each streamed 10/10 1280x720 NV12 frames (1382400 B; Rear Y mean 93.7 at 6.4 fps, Front Y mean 111.9 at 11.8 fps) with zero ISP/DART faults (RAM hardware-check, Yojx21, 2026-12-07); rear autofocus: the D2186 cam-focus LDO powers the lens actuator, and the ISP's autofocus moves the lens (AF_FOCUS_POS_GET 0x00 -> 0x8e) (linux#285; tcballard, 2026-12-07)
 video_decode_hevc = "missing"

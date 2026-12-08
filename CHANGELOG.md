@@ -13,6 +13,20 @@ is missing or empty.
 
 ### Devices
 
+- iPhone 7 and iPhone 7 Plus: Bluetooth uses the phone's own address
+  instead of Broadcom's default one, which every iPhone 7 shared, and runs
+  at 3 Mbaud instead of 1.5, so its firmware loads faster (0.86 s instead
+  of 1.28 s on an iPhone 7). m1n1 now takes the address from the Bluetooth
+  node of Apple's device tree, where these phones keep it (paulscalise1).
+- iPhone 7 and iPhone 7 Plus: a wake alarm wakes the phone from sleep. It
+  used to stay asleep until a button was pressed (paulscalise1).
+- iPhone X, XS and XS Max: a tap on the screen wakes the phone from sleep
+  and lights the screen, as on iOS (17xande).
+- iPhone 6 and 6 Plus: the rear camera can focus. The kernel now powers
+  the lens motor, so autofocus moves the lens (tcballard).
+- Every A7 to A12 device and the 32-bit devices: m1n1 no longer risks
+  hanging when the host resets the USB port while a transfer is open; each
+  wait of the reset now gives up after 1 ms (Etienne-T).
 - iPad Pro 9.7-inch and 12.9-inch (first generation, A9X): Omarchy A can
   be installed. The kernel kept their internal storage read-only from its
   bring-up, so the installer stopped with "Writing the partition table
