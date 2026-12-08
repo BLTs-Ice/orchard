@@ -12,7 +12,15 @@ component bundles, the loaders `m1n1.bin` and `pongo.bin`, source archives,
 main's, read by the `orchard` command ([Device catalog](platforms-and-builds.md#device-catalog)). They publish no program: the `orchard`
 command is OrchardLinux/tools' and builds from these recipes and data.
 
-A version releases itself: a pull request sets `pyproject.toml`'s version and
+**Tagging a dev build** is the quick way: `gh workflow run promote.yml -f
+version=0.3.26` makes the newest dev build release v0.3.26 in minutes (`-f
+build=dev-YYYYMMDD.HHMM` names another dev build, while it is still kept).
+Nothing is built: the release carries that dev build's files as they are,
+checked against its SHA256SUMS and build attestation, tagged at the orchard
+commit it was built from, with that commit's Unreleased changelog section as
+its notes.
+
+A version also releases itself: a pull request sets `pyproject.toml`'s version and
 renames CHANGELOG.md's `## Unreleased` to `## [X.Y.Z] - date` (it can be the
 change itself). When it is merged, the build of `main` sees that `vX.Y.Z` has
 no tag, builds every component, tags the commit and publishes the release as
@@ -23,5 +31,4 @@ maintainers check each distribution on it and release it by hand. The package
 repository's scheduled run moves its kernel packages to the release, which
 installed tablets take with their next update. A hand-pushed `v*` tag still
 releases the same way. Details and timing:
-[GitHub builds](ci.md#release-behavior). `publish.yml` still publishes an
-older draft after checking its checksums and attestation.
+[GitHub builds](ci.md#release-behavior).

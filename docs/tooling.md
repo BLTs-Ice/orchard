@@ -139,4 +139,4 @@ against the schemas; release CI installs `.[validate]`.
 
 ## Not planned
 
-Checking attestations on the client (releases are attested and `publish.yml` verifies them), Windows hosts, splitting the tablet desktop into upstream-style packages yet.
+Checking attestations on the client (releases are attested and `promote.yml` verifies them), Windows hosts, splitting the tablet desktop into upstream-style packages yet.

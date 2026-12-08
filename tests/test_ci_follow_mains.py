@@ -87,3 +87,18 @@ class FollowMains(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Promote(unittest.TestCase):
+    def test_tagging_releases_a_dev_builds_files_without_building(self):
+        workflow = (ROOT / '.github/workflows/promote.yml').read_text()
+        self.assertIn('workflow_dispatch:', workflow)
+        self.assertIn('group: orchard-release', workflow)
+        self.assertIn('gh release download "$DEV" --dir assets', workflow)
+        self.assertIn('sha256sum --check --strict SHA256SUMS', workflow)
+        self.assertIn('gh attestation verify assets/SHA256SUMS', workflow)
+        self.assertIn('-f sha="$COMMIT"', workflow)
+        self.assertIn('--verify-tag --latest', workflow)
+        for build in ('cargo', 'kernel/build', 'producers/'):
+            self.assertNotIn(build, workflow)
+        self.assertFalse((ROOT / '.github/workflows/publish.yml').exists())
