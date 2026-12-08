@@ -61,7 +61,10 @@ python -m orchard.image.nfs \
 ```
 
 The output uses native `orchard build DIRECTORY` layout, with `init`,
-`orchard.toml` and a `rootfs` overlay. Pass the same `--busybox` and
+`orchard.toml` and a `rootfs` overlay. The manifest disables the ordinary USB
+session helper and extra static tools: this runtime owns its USB gadget and
+stages only the required NFS modules. Board selection remains in the local
+project settings. Pass the same `--busybox` and
 `--kernel-dir` to that build, together with the device's loader and boot inputs.
 The shared Apple configurations build NFS as modules. Staging copies the NFSv4
 client and its transitive dependencies from that exact kernel tree into RAM;

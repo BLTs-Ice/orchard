@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 from orchard.image import nfs as stage
+from orchard import project
 
 HERE = stage.HERE
 
@@ -91,6 +92,10 @@ class NFSStaging(unittest.TestCase):
                                  export='/n61-root', port=32061)
             self.assertEqual((output / 'rootfs/etc/orchard/nfs-root.json').read_bytes(), blob)
             self.assertEqual((output / 'orchard.local.toml').read_text(), 'device = "j71b"\n')
+            kind, name, settings, manifest = project.read(output)
+            self.assertEqual((kind, name, manifest), ('payload', 'nfs-runtime', output / 'orchard.toml'))
+            self.assertEqual(settings, {'transport': False, 'modules': False,
+                                        'firmware': False, 'tools': []})
             self.assertFalse((output / 'rootfs/bin/busybox').exists())
             self.assertEqual(result['network']['NFS_IDENTITY_SHA256'], hashlib.sha256(blob).hexdigest())
             self.assertEqual(result['network']['NFS_HANDOFF'], 'manual')
