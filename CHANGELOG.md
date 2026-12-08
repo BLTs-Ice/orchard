@@ -13,6 +13,12 @@ is missing or empty.
 
 ### Devices
 
+- iPhone XS, XS Max and XS Max (China): iBoot now loads the GPU firmware
+  (from iOS 16.6.1, as on the iPhone XR), so the GPU comes up and the
+  desktop can draw on it. Before, their boot recipe left the firmware out
+  and m1n1 kept the GPU off (willthehuman, #689).
+- iPad Pro 9.7-inch (Cellular): Wi-Fi works on an installed system
+  (li0nic, #661).
 - iPad Pro 9.7-inch: the speakers play out of the box and are the
   default output, at the amplifier gain iOS uses, instead of staying
   silent with the headphones chosen even when nothing is plugged in. The
