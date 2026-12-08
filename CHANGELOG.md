@@ -63,6 +63,12 @@ is missing or empty.
   stays usable instead of refusing new work. On A7 to A9, depth and stencil
   memory a frame never loads is no longer allocated up front. Comes with the
   next Mesa update.
+- iPhone 6 and 6 Plus, iPad mini 4, iPad Air 2 and iPod touch 6 (A8,
+  A8X): apps draw into sRGB colour targets on the GPU, and sRGB textures
+  show the right colours and transparency instead of over-bright colour and
+  too-faint alpha. On A7 to A9, Vulkan apps whose shaders give global
+  variables a starting value (Rust and WGSL apps such as OpenCode Rune) no
+  longer abort at start. Comes with the next Mesa update (thtro).
 - iPhone XS, XS Max and XS Max (China): the screen follows the phone's
   orientation. The always-on processor now runs its firmware from the
   IPSW and serves the accelerometer, gyroscope, compass, barometer and
