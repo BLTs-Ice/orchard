@@ -171,6 +171,11 @@ def stage(*, receipt, busybox, output, server, address, export, port,
         destination = output / target if target == 'init' else output / 'rootfs' / target
         shutil.copyfile(HERE / source, destination)
         destination.chmod(0o755)
+    # This runtime owns USB and stages its own NFS dependency closure. Do not
+    # inherit the ordinary RAM payload's USB session helper or static tools.
+    (output / 'orchard.toml').write_text(
+        'name = "nfs-runtime"\n[payload]\ntransport = false\nmodules = false\n'
+        'firmware = false\ntools = []\n')
     # Generated for this root's device: a local choice, not a project setting.
     (output / 'orchard.local.toml').write_text('device = "' + root['profile'] + '"\n')
     (output / 'rootfs/etc/orchard/nfs-root.json').write_bytes(blob)
