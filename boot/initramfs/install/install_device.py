@@ -853,10 +853,13 @@ def announce_ready(target, ready):
                '[Unit]\nDescription=Tell the installer the system is ready (first start)\n'
                'ConditionPathExists=/var/lib/orchard/announce-ready\n\n'
                f'[Path]\nPathExists={ready}\n\n[Install]\nWantedBy=paths.target\n')
+    # RemainAfterExit: the ready file stays, and a path unit starts its service again each time
+    # that service goes inactive; the second start finds its condition false at once, and after a
+    # few of those the path unit fails with trigger-limit-hit (orchard#486).
     write_text(units / 'orchard-ready.service',
                '[Unit]\nDescription=Tell the installer the system is ready (first start)\n'
                'ConditionPathExists=/var/lib/orchard/announce-ready\n\n'
-               '[Service]\nType=oneshot\nExecStart=/usr/libexec/orchard/announce-ready\n')
+               '[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=/usr/libexec/orchard/announce-ready\n')
     script = target / 'usr/libexec/orchard/announce-ready'
     write_text(script, ANNOUNCE_READY)
     script.chmod(0o755)

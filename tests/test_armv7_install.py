@@ -120,6 +120,8 @@ class Finish(unittest.TestCase):
         root = run()
         units = root / 'etc/systemd/system'
         self.assertIn('PathExists=/run/omarchy-session/ready.json', (units / 'orchard-ready.path').read_text())
+        # Stays active once it ran, so the path unit doesn't start it again until trigger-limit-hit.
+        self.assertIn('RemainAfterExit=yes', (units / 'orchard-ready.service').read_text())
         self.assertTrue((units / 'paths.target.wants/orchard-ready.path').is_symlink())
         self.assertTrue((root / 'var/lib/orchard/announce-ready').exists(), 'the first start only')
         script = (root / 'usr/libexec/orchard/announce-ready').read_text()
