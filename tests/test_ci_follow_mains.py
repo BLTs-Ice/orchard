@@ -1,0 +1,104 @@
+"""Dev builds build linux and m1n1 from their mains, the same commits in every job."""
+import importlib.util
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('follow_mains', ROOT / 'ci/follow_mains.py')
+follow = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(follow)
+
+A, B, C = 'a' * 40, 'b' * 40, 'c' * 40
+
+
+def job(document, name):
+    return re.search(r'^  ' + re.escape(name) + r':\n(.*?)(?=^  [\w-]+:\n|\Z)', document, re.M | re.S).group(1)
+
+
+class FollowMains(unittest.TestCase):
+    def test_every_lock_it_rewrites_exists(self):
+        for lock, url, _ in follow.SOURCES.values():
+            text = (ROOT / lock).read_text()
+            self.assertIn('commit=', text)
+            self.assertIn(f'url={url}', text)
+
+    def test_resolve_asks_each_branch(self):
+        asked = []
+
+        def run(command, **_):
+            asked.append((command[-2], command[-1]))
+            commit = {'main': A, 'armv7': B}[command[-1].removeprefix('refs/heads/')]
+            if 'm1n1' in command[-2]:
+                commit = C
+            return subprocess.CompletedProcess(command, 0, f'{commit}\t{command[-1]}\n', '')
+
+        self.assertEqual(follow.resolve(run), {'linux': A, 'linux-armv7': B, 'm1n1': C})
+        self.assertIn(('https://github.com/OrchardLinux/linux.git', 'refs/heads/armv7'), asked)
+
+    def test_resolve_refuses_a_missing_branch(self):
+        def run(command, **_):
+            return subprocess.CompletedProcess(command, 2, '', 'not found')
+        with self.assertRaises(SystemExit):
+            follow.resolve(run)
+
+    def test_write_points_every_lock_at_its_commit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for lock, _, _ in follow.SOURCES.values():
+                (root / lock).parent.mkdir(parents=True, exist_ok=True)
+                (root / lock).write_text((ROOT / lock).read_text())
+            follow.write(follow.parse([f'linux={A}', f'linux-armv7={B}', f'm1n1={C}']), root)
+            self.assertIn(f'commit={A}\n', (root / 'kernel/upstream.lock').read_text())
+            self.assertIn(f'commit={B}\n', (root / 'kernel/upstream-armv7.lock').read_text())
+            self.assertIn(f'commit={C}\n', (root / 'boot/m1n1/upstream.lock').read_text())
+
+    def test_parse_refuses_partial_or_malformed_input(self):
+        for pairs in ([f'linux={A}'], [f'linux={A}', f'linux-armv7={B}', 'm1n1=main'],
+                      [f'linux={A}', f'linux-armv7={B}', f'm1n1={C}', f'mesa={A}']):
+            with self.assertRaises(SystemExit):
+                follow.parse(pairs)
+
+    def test_workflow_resolves_once_and_every_building_job_uses_it(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        self.assertIn('python3 ci/follow_mains.py resolve', job(workflow, 'changed'))
+        for name in ('kernel', 'tools', 'assets'):
+            body = job(workflow, name)
+            self.assertIn('MAINS: ${{ needs.changed.outputs.mains }}', body, name)
+            self.assertIn('ci/follow_mains.py write $MAINS', body, name)
+        # The kernel's source key, and so the reuse of an unchanged kernel, follows the mains.
+        kernel = job(workflow, 'kernel')
+        self.assertLess(kernel.index('follow_mains.py write'), kernel.index('ci/reuse_kernel.py'))
+
+    def test_every_change_on_main_publishes_a_dev_build(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        self.assertIn('repository_dispatch:\n    types: [component-updated]', workflow)
+        self.assertNotIn('schedule:', workflow)
+        self.assertIn('"$EVENT" == push || "$EVENT" == repository_dispatch', job(workflow, 'changed'))
+        dev = job(workflow, 'dev')
+        self.assertIn('name="dev-$(date -u +%Y%m%d.%H%M)"', dev)
+        self.assertIn('assets/dev.json', dev)
+        self.assertIn("--prerelease", dev)
+        self.assertIn(".[5:]", dev)
+        self.assertIn("repos/OrchardLinux/packages/dispatches -f event_type=source-updated", dev)
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+class Promote(unittest.TestCase):
+    def test_tagging_releases_a_dev_builds_files_without_building(self):
+        workflow = (ROOT / '.github/workflows/promote.yml').read_text()
+        self.assertIn('workflow_dispatch:', workflow)
+        self.assertIn('group: orchard-release', workflow)
+        self.assertIn('gh release download "$DEV" --dir assets', workflow)
+        self.assertIn('sha256sum --check --strict SHA256SUMS', workflow)
+        self.assertIn('gh attestation verify assets/SHA256SUMS', workflow)
+        self.assertIn('-f sha="$COMMIT"', workflow)
+        self.assertIn('--verify-tag --latest', workflow)
+        for build in ('cargo', 'kernel/build', 'producers/'):
+            self.assertNotIn(build, workflow)
+        self.assertFalse((ROOT / '.github/workflows/publish.yml').exists())

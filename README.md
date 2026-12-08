@@ -44,9 +44,10 @@ of a distribution carries its installer:
 curl -fsSL https://github.com/OrchardLinux/omarchy-a/releases/latest/download/install.sh | sh
 ```
 
-It needs no Python, uv or checkout: `install.sh` installs the `orchard`
-command ([OrchardLinux/tools](https://github.com/OrchardLinux/tools)) and runs
-`orchard install` for that release. The command stays on PATH for `launch`,
+It needs no Python, uv or checkout: `install.sh` installs Orchard, the app of
+[OrchardLinux/tools](https://github.com/OrchardLinux/tools) (the installer, the
+launcher and the `orchard` command in one), and opens it with that system
+chosen; `sh -s -- --cli` installs it in the terminal instead. The command stays on PATH for `launch`,
 `devices` and the rest. To install only the command:
 
 ```sh
