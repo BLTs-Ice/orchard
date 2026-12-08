@@ -427,6 +427,9 @@ is missing or empty.
 
 ### Install & launch
 
+- The systems the Orchard app offers come from orchard's list of
+  distributions (`distributions.toml`), published with every build: a new
+  system or channel reaches every app without a new app.
 - A distribution's release can be only its system: its manifest needs no
   platforms, install tools, Pongo, m1n1 or Cascadia loaders any more, and
   names its root's architecture instead (`architecture = "armv7"` for a

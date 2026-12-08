@@ -560,7 +560,9 @@ jobs:
           # The device catalog as of this commit (catalog.json and the archive it names,
           # as catalog-v1 carries main's): a release's is what orchardlinux.org shows.
           python tools/catalog/generate publish --output out/publication --commit "$GITHUB_SHA"
-          (cd out/publication && sha256sum ./*.tar.gz ./*.bin ./*.macho ./component-keys.json ./platforms.toml ./platforms-armv7.toml ./catalog.json > SHA256SUMS)
+          # The systems the Orchard app offers: with every build, so a new one reaches every app.
+          cp distributions.toml out/publication/
+          (cd out/publication && sha256sum ./*.tar.gz ./*.bin ./*.macho ./component-keys.json ./platforms.toml ./platforms-armv7.toml ./catalog.json ./distributions.toml > SHA256SUMS)
       - name: Attest public build
         if: toJSON(github.event.repository.private) == 'false'
         id: attest

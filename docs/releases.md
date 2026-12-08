@@ -1,8 +1,13 @@
 # Releases
 
 Every distribution release carries its `install.sh`, which installs the
-`orchard` command (OrchardLinux/tools) and runs `orchard install` for that
-release.
+Orchard app (OrchardLinux/tools) with that system chosen.
+
+The systems the app offers are listed in [`distributions.toml`](../distributions.toml):
+each one's name, repository, channels (`stable`: its latest release; `dev`: the
+build its `nightly` release names) and wordmark. Every build of orchard
+publishes the list, so adding a system or a channel there reaches every
+installed app with the next dev build, without a new app.
 
 This repository's releases (a `v*` tag, see [GitHub builds](ci.md)) publish the
 component bundles, the loaders `m1n1.bin` and `pongo.bin`, source archives,

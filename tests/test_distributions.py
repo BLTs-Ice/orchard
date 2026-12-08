@@ -1,0 +1,40 @@
+"""distributions.toml: the systems the Orchard app offers, published with
+every build."""
+import re
+import tomllib
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class DistributionsTest(unittest.TestCase):
+    def setUp(self):
+        self.data = tomllib.loads((ROOT / "distributions.toml").read_text())
+
+    def test_every_system_is_complete_and_listed_once(self):
+        self.assertEqual(self.data["schema"], 1)
+        ids = [d["id"] for d in self.data["distribution"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for d in self.data["distribution"]:
+            with self.subTest(d["id"]):
+                self.assertRegex(d["id"], r"^[a-z0-9-]+$")
+                self.assertTrue(d["name"].strip())
+                self.assertRegex(d["repository"], r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
+                self.assertIn("stable", d["channels"])
+                self.assertTrue(set(d["channels"]) <= {"stable", "dev"})
+                if "wordmark" in d:
+                    self.assertTrue(d["wordmark"].strip().startswith("<svg"))
+
+    def test_the_flagship_comes_first(self):
+        self.assertEqual(self.data["distribution"][0]["id"], "omarchy-a")
+
+    def test_every_build_publishes_it_with_its_checksum(self):
+        build = (ROOT / ".github/workflows/build.yml").read_text()
+        self.assertIn("cp distributions.toml out/publication/", build)
+        sums = next(l for l in build.splitlines() if "> SHA256SUMS" in l and "platforms.toml" in l)
+        self.assertIn("./distributions.toml", sums)
+
+
+if __name__ == "__main__":
+    unittest.main()
