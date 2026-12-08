@@ -108,7 +108,9 @@ class SourceArchiveTest(unittest.TestCase):
     def test_the_source_archive_carries_the_followed_locks(self):
         # A build from the published source must find the kernel and m1n1 this
         # build made: its archive is the tree with follow_mains' locks, not HEAD.
+        # It is still the commit's archive (its id inside, for git
+        # get-tar-commit-id), with the changed files appended.
         build = (Path(__file__).resolve().parents[1] / ".github/workflows/build.yml").read_text()
-        archive = next(l for l in build.splitlines() if "orchard-source.tar.gz" in l and "git archive" in l)
-        self.assertIn("$(git write-tree)", archive)
-        self.assertNotIn(" HEAD", archive)
+        self.assertIn("git archive --format=tar -o out/orchard-source.tar HEAD", build)
+        self.assertIn("git diff --name-only HEAD | tar -rf out/orchard-source.tar -T -", build)
+        self.assertNotIn("git write-tree", build)

@@ -107,6 +107,25 @@ check_pcie() {
     [ "$found" = 1 ] && result PASS "PCIe devices enumerated" || result SKIP "no PCIe devices"
 }
 
+# Keep the stream out of RAM, but do not mistake the checksum of a partial
+# or failed transfer for a successful download. POSIX sh returns the status
+# of the last pipeline command, so preserve wget's result separately.
+download_checksum() (
+    status_file=$(mktemp /run/hardware-check-download.XXXXXX) || exit 1
+    trap 'rm -f "$status_file"' 0
+    checksum=$(
+        {
+            if timeout 60 wget -q -O - "$1"; then
+                echo 0 > "$status_file"
+            else
+                echo "$?" > "$status_file"
+            fi
+        } | sha256sum
+    ) || exit 1
+    [ "$(cat "$status_file")" = 0 ] || exit 1
+    printf '%s\n' "${checksum%% *}"
+)
+
 check_wifi() {
     section "Wi-Fi"
     i=0
@@ -143,8 +162,18 @@ check_wifi() {
         return
     fi
     result PASS "DHCP: $(ip -4 addr show "$interface" | grep -o 'inet [0-9./]*' | cut -d' ' -f2)"
-    gateway=$(ip route | grep -m1 '^default' | cut -d' ' -f3)
-    if [ -n "$gateway" ] && ping -c 5 -W 2 "$gateway" >>"$REPORT" 2>&1; then result PASS "ping gateway $gateway"
+    # USB networking is also up in this RAM session. Select the wireless
+    # route, not whichever default happens to appear first.
+    gateway=$(ip route | awk -v iface="$interface" '
+        $1 == "default" {
+            via = ""; dev = ""
+            for (i = 2; i < NF; i++) {
+                if ($i == "via") via = $(i + 1)
+                if ($i == "dev") dev = $(i + 1)
+            }
+            if (dev == iface && via != "") { print via; exit }
+        }')
+    if [ -n "$gateway" ] && ping -I "$interface" -c 5 -W 2 "$gateway" >>"$REPORT" 2>&1; then result PASS "ping gateway $gateway"
     else result FAIL "ping gateway ${gateway:-none}"; fi
     DOWNLOAD_URL=; DOWNLOAD_SHA256=
     [ ! -f "$DOWNLOAD_CONFIG" ] || . "$DOWNLOAD_CONFIG"
@@ -152,9 +181,15 @@ check_wifi() {
         result SKIP "download: no DOWNLOAD_URL in $DOWNLOAD_CONFIG"
         return
     fi
+    # wget uses normal routing, including any USB route. Its receipt is a
+    # general transfer check, not evidence of WLAN-only payload transport.
+    say "  download uses system routing; WLAN transport not verified"
     for run in 1 2 3 4 5; do
         start=$(uptime_s)
-        sum=$(timeout 60 wget -q -O - "$DOWNLOAD_URL" | sha256sum | cut -d' ' -f1)
+        if ! sum=$(download_checksum "$DOWNLOAD_URL"); then
+            result FAIL "download $run: transfer or checksum command failed"
+            continue
+        fi
         seconds=$(( $(uptime_s) - start )); [ "$seconds" -gt 0 ] || seconds=1
         if [ -n "$DOWNLOAD_SHA256" ] && [ "$sum" != "$DOWNLOAD_SHA256" ]; then
             result FAIL "download $run: checksum $sum, expected $DOWNLOAD_SHA256"
