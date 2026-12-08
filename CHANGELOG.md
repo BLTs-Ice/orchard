@@ -13,6 +13,11 @@ is missing or empty.
 
 ### Devices
 
+- 32-bit iPads and iPhones (A5, A6): the USB connection no longer wedges
+  when one of the device's USB functions pauses between reads. During
+  `orchard install --disk` on an iPad mini 1, every data channel stopped
+  at once and the install hung (#599); the 64-bit boards have had this fix
+  since November.
 - Devices whose screen runs on the boot framebuffer (simpledrm), such as
   the iPad Pro 2: the desktop draws in step with the screen's refresh at
   30, 60 and 120 Hz, and the kernel keeps each window buffer's mapping
