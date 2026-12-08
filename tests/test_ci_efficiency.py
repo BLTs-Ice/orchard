@@ -43,9 +43,9 @@ class CIEfficiency(unittest.TestCase):
         for name in ('kernel', 'tools', 'pongo-check', 'pongo', 'native-smoke'):
             needs = re.search(r'^    needs: (.*)$', job(workflow, name), re.M)
             self.assertNotIn('test', needs.group(1) if needs else '', name)
-        self.assertIn('needs: [test, native-smoke, kernel, tools, pongo]', job(workflow, 'assets'))
+        self.assertIn('needs: [changed, test, native-smoke, kernel, tools, pongo]', job(workflow, 'assets'))
         # Every publishing job goes through the assembly.
-        for name in ('release', 'nightly'):
+        for name in ('release', 'dev'):
             self.assertIn('assets', re.search(r'^    needs: (.*)$', job(workflow, name), re.M).group(1))
 
     def test_kernel_job_reuses_the_nightly_or_compiles_with_the_kept_compiler_cache(self):
