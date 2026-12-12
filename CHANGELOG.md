@@ -17,6 +17,10 @@ is missing or empty.
   is short of memory for it, instead of ending the session and stalling the
   system's disk for 15 s about every 17 s.
 
+- Intel iPhone 8, 8 Plus and X models gain an XMM7480 modem transport.
+  The iPhone 8 Plus also exposes a voice audio port. Cellular service
+  requires separate software and device-specific firmware.
+
 - iPad mini 1: the desktop runs on its GPU (untested).
 
 ## [0.4.5] - 2026-12-15
