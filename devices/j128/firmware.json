@@ -264,6 +264,19 @@
           "input": "adc-poseidon.bin.gz"
         }
       ]
+    },
+    {
+      "destination": "lib/firmware/apple/gfx-s8001.bin",
+      "sha256": "2d614cac6141a181ffdcc9147e6456b028c6bb4647fb422b01d8f13bfac7a12b",
+      "steps": [
+        {
+          "step": "section-from-kernelcache@1",
+          "input": "kernelcache",
+          "bundle": "com.apple.AGXFirmwareKextG5G",
+          "segment": "__TEXT",
+          "section": "__const"
+        }
+      ]
     }
   ]
 }
