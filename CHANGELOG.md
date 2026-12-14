@@ -11,6 +11,10 @@ is missing or empty.
 
 ## Unreleased
 
+- Confirmed desktop acceleration on the GSM iPhone 8 Plus (D211).
+  Omarchy A draws the desktop on the A11 GPU, which went back to sleep
+  after the animation.
+
 - `orchard launch --disk` keeps its disk on devices with little memory, such
   as the 512 MB iPad mini: the device sends the computer's disk requests and
   reads its answers in small pieces, and tries a piece again when the kernel
