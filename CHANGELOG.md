@@ -80,6 +80,7 @@ is missing or empty.
 - iPad 2 (Wi-Fi, K93): sound works in the desktop: its CS42L63 card gets a UCM
   profile, so PipeWire offers the speaker, headphones, the built-in microphone
   and a headset's microphone on the headset jack (tlconde).
+- iPad 7 (Cellular, J172): tested features recorded (aidrtech).
 - iPad 5: power off turns the iPad off; before, it stayed on with a frozen
   screen until Home and Power forced a restart. It uses the iPad 6's
   power-off, as iPadOS does; on a charger it restarts into the charging
