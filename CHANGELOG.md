@@ -59,6 +59,10 @@ is missing or empty.
   Apple sells it, the A12Z, in the device list, the device pages and the
   catalog; the 2018 ones keep the A12X. A board can name its chip with
   `[device] chip_name` where one chip ships under two names.
+- Minimal Alpine's id is now `alpine` (`orchard install alpine`), after its
+  repository, OrchardLinux/alpine. Its former id `minimal-linux` still names
+  it: the list carries it as `formerly`, and `orchard.image.publish` accepts
+  `--distro alpine` as well as `minimal-linux` for its old releases.
 
 ### Devices
 

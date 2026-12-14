@@ -31,7 +31,8 @@ class DistributionsTest(unittest.TestCase):
 
     def test_every_system_is_complete_and_listed_once(self):
         self.assertEqual(self.data["schema"], 1)
-        ids = [d["id"] for d in self.data["distribution"]]
+        # Current and former ids alike name one system only.
+        ids = [i for d in self.data["distribution"] for i in [d["id"], *d.get("formerly", [])]]
         self.assertEqual(len(ids), len(set(ids)))
         for d in self.data["distribution"]:
             with self.subTest(d["id"]):
@@ -52,11 +53,17 @@ class DistributionsTest(unittest.TestCase):
                     # only, so no edge or dev channel.
                     self.assertRegex(d["tags"], r"^[A-Za-z0-9._-]+$")
                     self.assertEqual(set(names), {"stable"})
-                self.assertTrue(set(d) <= {"id", "name", "repository", "channels", "tags", "architectures",
+                for former in d.get("formerly", []):
+                    self.assertRegex(former, r"^[a-z0-9-]+$")
+                self.assertTrue(set(d) <= {"id", "formerly", "name", "repository", "channels", "tags", "architectures",
                                            "unavailable", "wordmark"})
                 check_architectures(self, d)
                 if "wordmark" in d:
                     self.assertTrue(d["wordmark"].strip().startswith("<svg"))
+
+    def test_minimal_alpine_keeps_its_former_id(self):
+        alpine = next(d for d in self.data["distribution"] if d["id"] == "alpine")
+        self.assertEqual(alpine["formerly"], ["minimal-linux"])
 
     def test_a_system_for_one_architecture_says_why_not_the_other(self):
         fedora = {"architectures": ["aarch64"],
