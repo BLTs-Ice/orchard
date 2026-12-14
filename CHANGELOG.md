@@ -11,6 +11,12 @@ is missing or empty.
 
 ## Unreleased
 
+- The touchscreens of the iPad 6, 7 and 8 and the iPad Pros ignore a hand
+  resting on the screen or gripping its edge, as iOS does, and an Apple
+  Pencil's tip comes up as a pen beside the touchscreen: position, hover and
+  touch, so drawing apps see a pen and the hand is ignored while it draws.
+  Pencil pressure comes over Bluetooth and is not supported yet.
+
 - A system running from a disk file on the computer (`orchard launch --disk`)
   no longer hangs for good when an answer from the computer is lost or makes
   no sense: after 15 seconds without one, the device asks the computer for a
