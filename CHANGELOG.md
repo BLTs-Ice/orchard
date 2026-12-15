@@ -11,6 +11,8 @@ is missing or empty.
 
 ## Unreleased
 
+- Installs no longer stop at the kernel finishing step when the platform layer
+  includes Orchard's keyboard and pairing commands or ALSA speaker settings.
 - Confirmed desktop acceleration on the GSM iPhone 8 Plus (D211).
   Omarchy A draws the desktop on the A11 GPU, which went back to sleep
   after the animation.
