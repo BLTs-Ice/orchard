@@ -11,6 +11,31 @@ is missing or empty.
 
 ## Unreleased
 
+- First verified Orchard boot on the iPhone 11 (`n104`, A13) over usbliter8
+  (`ibss` route): display, touchscreen (with manual `modprobe apple_hidspi_ts`),
+  SMC buttons, read-only NVMe, battery status, USB serial and USB network
+  work; Wi-Fi scans across 2.4 and 5 GHz and Bluetooth `hci0` registers.
+
+- The iPhone 8 gets rear and front camera firmware. Both cameras streamed
+  1080p video on the Global model (D20). The GSM model (D201) is untested.
+
+- iPads and iPhones that support it now start through iBSS by default;
+  checkra1n and palera1n stay available in Options.
+
+- iPhone 6s, 6s Plus and SE: touch now starts on units where it failed or
+  stayed silent.
+
+- 32-bit iPads and iPhones install into a Linux partition that iOS stored in
+  several pieces on the flash: the install system plans and writes its root
+  through the kernel's disk of such partitions (`applesftlNlwvm`), and splits
+  the boot partition off a run of it in one piece, which m1n1 reads.
+- Installs no longer stop at the kernel finishing step when the platform layer
+  includes Orchard's keyboard and pairing commands or ALSA speaker settings.
+
+- Confirmed desktop acceleration on the GSM iPhone 8 Plus (D211).
+  Omarchy A draws the desktop on the A11 GPU, which went back to sleep
+  after the animation.
+
 - `orchard launch --disk` keeps its disk on devices with little memory, such
   as the 512 MB iPad mini: the device sends the computer's disk requests and
   reads its answers in small pieces, and tries a piece again when the kernel
@@ -21,7 +46,13 @@ is missing or empty.
   The iPhone 8 Plus also exposes a voice audio port. Cellular service
   requires separate software and device-specific firmware.
 
-- iPad mini 1: the desktop runs on its GPU (untested).
+- iPad mini 1: the desktop runs on its GPU (confirmed on P105; P107 untested).
+
+- iOS can be resized without starting it, from Apple's restore ramdisk
+  started in DFU mode (experimental, only when asked for by name: the
+  `ramdisk` access route), on iPads and iPhones with an A7 to A10X chip and
+  iOS 12 or later. Builds publish Pongo's kernel patcher for it as
+  `pongo-kpf.bin`, and Pongo takes uploads up to 512 MiB.
 
 ## [0.4.5] - 2026-12-15
 

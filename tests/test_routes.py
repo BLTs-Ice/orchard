@@ -37,6 +37,17 @@ class Routes(unittest.TestCase):
         for name, route in self.routes['boot'].items():
             self.assertIn(route['ends'], ('m1n1', 'cascadia'), name)
 
+    def test_ibss_is_the_first_boot_route_wherever_it_fits(self):
+        # The default way in on every chip the ibss route reaches (A5 to A13);
+        # palera1n and checkra1n stay behind it as alternatives.
+        reached = {chip for fit in self.routes['boot']['ibss']['fits'] for chip in fit['chips']}
+        self.assertLessEqual({'s5l8960x', 's8000', 't8010', 't8015'}, reached)
+        for soc in sorted(reached):
+            with self.subTest(chip=soc):
+                fitting = [name for name, route in self.routes['boot'].items()
+                           if not route.get('named') and any(soc in fit['chips'] for fit in route['fits'])]
+                self.assertEqual(fitting[0], 'ibss')
+
     def test_every_32_bit_chip_boots_into_m1n1_first(self):
         # One boot chain for every board: the ibss route into the 32-bit m1n1
         # is the first route of every ARMv7 chip, and every board on one lists
@@ -55,6 +66,22 @@ class Routes(unittest.TestCase):
             if device['match']['dfu']['chip'] in arm:
                 with self.subTest(board=path.parent.name):
                     self.assertEqual(device['boot']['methods'][0], 'ibss-m1n1')
+
+    def test_the_ramdisk_route_is_last_and_only_by_name(self):
+        # Experimental: no device takes it unless asked for by name, and every route
+        # that starts iOS comes before it. `named` is allowed on a route of either kind.
+        self.assertEqual(list(self.routes['access'])[-1], 'ramdisk')
+        ramdisk = self.routes['access']['ramdisk']
+        self.assertIs(ramdisk['named'], True)
+        self.assertEqual([name for name, route in self.routes['access'].items() if route.get('named')], ['ramdisk'])
+        self.assertEqual(ramdisk['fits'], [{'chips': ['s5l8960x', 't7000', 't7001', 's8000', 's8001', 's8003',
+                                                      't8010', 't8011'], 'ios': [['12.0', '']]}])
+
+    def test_named_is_a_boolean_where_given(self):
+        for kind in ('boot', 'access'):
+            for name, route in self.routes[kind].items():
+                for row in (route, *route['fits']):
+                    self.assertIsInstance(row.get('named', False), bool, f'{kind}.{name}')
 
     def test_access_routes_need_an_ios_version(self):
         for name, route in self.routes['access'].items():
