@@ -36,7 +36,7 @@ is missing or empty.
   is short of memory for it, instead of ending the session and stalling the
   system's disk for 15 s about every 17 s.
 
-- iPad mini 1: the desktop runs on its GPU (untested).
+- iPad mini 1: the desktop runs on its GPU (confirmed on P105; P107 untested).
 
 - iOS can be resized without starting it, from Apple's restore ramdisk
   started in DFU mode (experimental, only when asked for by name: the
