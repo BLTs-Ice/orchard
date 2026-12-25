@@ -17,6 +17,11 @@ is missing or empty.
 - The iPhone 7 Plus vibrates: notifications, alarms and apps that ask for it
   now move its Taptic Engine, while the speakers keep playing. The Home button
   does not click yet.
+- iPhone 8, 8 Plus and X: an install copies the light sensor's factory
+  calibration from iOS, so the sensor can report real lux (seen on an
+  iPhone 8 Plus, `d211`). It needs an `orchard` that knows the step and a
+  kernel whose driver accepts the calibration. A system that is already
+  installed doesn't get it. (BLTs-Ice)
 - iPhone X: the rear and front cameras stream and the Quad-LED torch lights.
 - Omarchy A installs on the iPhone 5 GSM (N41) next to iOS 8.4.1 and starts
   from its internal storage: Linux and m1n1 know its flash now, which is a
