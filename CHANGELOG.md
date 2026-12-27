@@ -14,6 +14,7 @@ is missing or empty.
 - iPad 2 (Mid 2012, `k93a`): its touch, Wi-Fi, Bluetooth, GPU and camera
   firmware builds from Apple's restore image without a key file, so
   `orchard run` no longer stops at "this system image is encrypted".
+- iPad Air 2 (J81, J82): hardware H.264 video encoding.
 - The iPhone 7 Plus vibrates: notifications, alarms and apps that ask for it
   now move its Taptic Engine, while the speakers keep playing. The Home button
   does not click yet.
