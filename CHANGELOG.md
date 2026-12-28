@@ -14,6 +14,7 @@ is missing or empty.
 - iPad 2 (Mid 2012, `k93a`): its touch, Wi-Fi, Bluetooth, GPU and camera
   firmware builds from Apple's restore image without a key file, so
   `orchard run` no longer stops at "this system image is encrypted".
+- iPad Air 2 (J81, J82): hardware H.264 video encoding.
 - The iPhone 7 Plus vibrates: notifications, alarms and apps that ask for it
   now move its Taptic Engine, while the speakers keep playing. The Home button
   does not click yet.
@@ -22,6 +23,10 @@ is missing or empty.
   iPhone 8 Plus, `d211`). It needs an `orchard` that knows the step and a
   kernel whose driver accepts the calibration. A system that is already
   installed doesn't get it. (BLTs-Ice)
+- Quiet boot failures in the root initrd now paint a scannable diagnostic QR
+  code on `/dev/fb0` with the failure reason, board, kernel, command line,
+  block devices, and `dmesg` tail, instead of leaving the boot splash frozen on
+  screen.
 - iPhone X: the rear and front cameras stream and the Quad-LED torch lights.
 - Omarchy A installs on the iPhone 5 GSM (N41) next to iOS 8.4.1 and starts
   from its internal storage: Linux and m1n1 know its flash now, which is a
